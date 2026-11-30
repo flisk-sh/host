@@ -12,7 +12,10 @@
     "repo-health": "report",
     "status-declared": "report",
     "dependabot-config": "report",
-    "north-star": "report"
+    "north-star": "report",
+    "worker-site-hygiene": "report",
+    "package-metadata": "report",
+    "wrangler-observability": "report"
   },
   "next_cta": {
     "rendered": {
