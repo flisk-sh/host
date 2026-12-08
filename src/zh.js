@@ -2,6 +2,11 @@
 export const ZH_LABEL = { use: '推荐使用', card: '需要银行卡', paid: '付费', limited: '有限制', unchecked: '未试用' };
 
 export const ZH_HOSTS = {
+  e2b: {
+    size: '基础模板为 2 vCPU，免费版最多 8 vCPU、8 GB，可同时运行 10 个沙箱',
+    why: '我们第一个实际运行成功的选项。2026-11-13，fleet 的 E2B 提供方通过了完整的真实账号检查（启动、带环境变量、工作目录和超时的运行、文件读写、停止），同一天六个智能体在六个真实提供方上运行，E2B 是其中之一。Ship 向 fleet 请求 2 vCPU / 4 GB 的公开 Pod 而不指定提供方，因此当 E2B 是其密钥覆盖的最便宜提供方时，ship 部署就运行在 E2B 上。E2B 不是 Docker 主机：fleet 直接调用它的沙箱 API，无需运行 fleetd 镜像。',
+    catch: '免费版是一次性 100 美元额度，无需银行卡，并不是永久免费的机器。内存由 E2B 模板决定，而不是请求决定。免费版的沙箱约一小时后结束；公开沙箱会带内存暂停并在访问时恢复，所以链接可以继续使用。Pro 方案每月 150 美元，支持 24 小时会话和 100 个沙箱。',
+  },
   huggingface: {
     size: 'Docker Spaces（新账号中为灰色不可用）',
     why: 'Space 自带公开的 https 地址，fleet 无需隧道即可调用。这正是我们关注它的原因，但请看下面的限制。',

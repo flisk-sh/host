@@ -47,8 +47,8 @@ describe('host.flisk.si', () => {
     expect(html.toLowerCase()).not.toContain('github actions');
     expect(JSON.stringify(HOSTS).toLowerCase()).not.toContain('actions');
   });
-  test('no host is marked "use this" until a real run proved it; Hugging Face is paid', () => {
-    expect(HOSTS.filter((h) => h.status === 'use')).toEqual([]);
+  test('E2B is the only host a real run proved; Hugging Face is paid', () => {
+    expect(HOSTS.filter((h) => h.status === 'use').map((h) => h.id)).toEqual(['e2b']);
     expect(HOSTS.find((h) => h.id === 'huggingface').status).toBe('paid');
   });
   test('/v1/hosts is JSON, other paths 404, writes are refused', async () => {

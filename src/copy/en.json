@@ -52,9 +52,9 @@
  "catchLabel": "Catch:",
  "noCard": " · no card",
  "card": " · card needed",
- "note1": "A \"pod\" is the small space one agent runs in. Want a hosted sandbox instead? See the {rating}.",
+ "note1": "A \"pod\" is the small space one agent runs in. Want a hosted sandbox instead? See the {rating}. E2B above is one: fleet talks to its sandbox API directly, so connect an E2B key in fleet instead of running fleetd.",
  "ratingLink": "rating of sandboxes with no card and a link",
- "note2": "Checked {checked} from each vendor's public page and our own tries. Limits change: read the vendor's page before you rely on one. Pods on these hosts are not sandboxes: use them for your own agents, never for strangers' code.",
+ "note2": "Checked {checked} from each vendor's public page and our own tries. An entry tagged Use was run for real; every other entry is from the vendor's pages only. Limits change: read the vendor's page before you rely on one. Pods on these hosts are not sandboxes: use them for your own agents, never for strangers' code.",
  "setup": "Set up fleetd on any Docker host in 4 steps",
  "steps": [
   "Get a host that runs Docker and has a public https address (pick one above). Keep its address.",

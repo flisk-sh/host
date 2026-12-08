@@ -1,5 +1,15 @@
 [
   {
+    "id": "e2b",
+    "name": "E2B",
+    "status": "use",
+    "size": "2 vCPU base template, up to 8 vCPU, 8 GB and 10 sandboxes at once on the free tier",
+    "card": false,
+    "why": "The first option we ran for real. Fleet's E2B provider passed its full real-account check on 2026-11-13 (start, run with env, cwd and a timeout, files, stop), and six agents ran on six real providers the same day, E2B among them. Ship asks fleet for a 2 vCPU / 4 GB public pod without naming a provider, so a ship deploy runs on E2B whenever E2B is the cheapest provider its key covers. E2B is not a Docker host: fleet calls its sandbox API directly, so there is no fleetd image to run.",
+    "catch": "The free tier is a $100 one-time credit with no card, not a forever-free machine. Memory comes from the E2B template, not the request. A free-tier sandbox ends after about an hour; a public one pauses and resumes with its memory, so its link keeps working. The Pro plan is $150 a month for 24-hour sessions and 100 sandboxes.",
+    "url": "https://e2b.dev/pricing"
+  },
+  {
     "id": "huggingface",
     "name": "Hugging Face Space",
     "status": "paid",

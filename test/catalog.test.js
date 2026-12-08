@@ -24,6 +24,15 @@ describe('host catalog', () => {
     expect(HOSTS.find((h) => h.id === 'northflank').card).toBe(true);
   });
 
+  test('E2B is the entry a real run proved, with its free-tier catch', () => {
+    const e2b = HOSTS.find((h) => h.id === 'e2b');
+    expect(e2b.status).toBe('use');
+    expect(e2b.card).toBe(false);
+    expect(e2b.catch).toContain('$100');
+    expect(e2b.why).toContain('2026-11-13');
+    expect(e2b.why).toContain('not a Docker host');
+  });
+
   test('the second pass entries are there with their catches', () => {
     const by = Object.fromEntries(HOSTS.map((h) => [h.id, h]));
     expect(by.railway.card).toBe(false);

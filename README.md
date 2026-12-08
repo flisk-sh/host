@@ -44,6 +44,12 @@ Production deployment requires a D1 database named `host` (apply [`schema.sql`](
 Render, Fly, and Koyeb connectors are untested (each needs a card), and the
 `ghcr.io/flisk-sh/fleetd` image is not published yet.
 
+E2B is the first option a real run proved: fleet's E2B provider passed its full
+real-account check on 2026-11-13, and the catalog marks it **Use this**. E2B is
+not a fleetd Docker host; fleet calls its sandbox API directly, so connect an
+E2B key in fleet instead. Every other entry in the catalog comes from the
+vendor's own pages and is marked as such.
+
 ## Cabinet (host.flisk.si/console)
 
 Sign in with GitHub, connect your own hosting-provider keys (encrypted, never shown again), start fleetd hosts, and get a `token@address` credential for fleet's **Fleet pod** provider. No money moves through Flisk. Same shape as fleet's cabinet.
