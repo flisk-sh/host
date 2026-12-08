@@ -11,8 +11,10 @@ import { overMinuteLimit } from './limit.js';
 import { withSecurityHeaders } from './security-headers.js';
 import { TOUCH_ICON_PNG } from './touch-icon.js';
 
-const SECURITY_TXT = `Contact: https://github.com/flisk-sh/host/security/advisories/new
-Expires: 2027-06-01T00:00:00Z
+// RFC 9116 asks the file to carry an Expires no more than a year out, so compute it per request: a fixed date
+// goes stale and, once it is under six months, the test below (and a reader) sees an expiring contact.
+const securityTxt = (now = new Date()) => `Contact: https://github.com/flisk-sh/host/security/advisories/new
+Expires: ${new Date(now.getTime() + 365 * 24 * 60 * 60 * 1000).toISOString()}
 Preferred-Languages: en
 Canonical: https://host.flisk.si/.well-known/security.txt
 `;
@@ -120,7 +122,7 @@ async function route(request, env = {}, opts = {}) {
   if (request.method === 'GET' && path === '/v1/hosts-catalog') return Response.json({ checked: CHECKED, hosts: HOSTS }, { headers: { 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=300' } });
 
   if (request.method === 'GET' && path === '/apple-touch-icon.png') return new Response(TOUCH_ICON_PNG, { headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=86400' } });
-  if (request.method === 'GET' && path === '/.well-known/security.txt') return new Response(SECURITY_TXT, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=86400' } });
+  if (request.method === 'GET' && path === '/.well-known/security.txt') return new Response(securityTxt(), { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=86400' } });
   if (request.method === 'GET' && path === '/robots.txt') return new Response(`${CONTENT_SIGNALS}Sitemap: ${origin}/sitemap.xml\n`, { headers: { 'content-type': 'text/plain; charset=utf-8' } });
   const ALT = `<xhtml:link rel="alternate" hreflang="en" href="${origin}/"/><xhtml:link rel="alternate" hreflang="zh" href="${origin}/zh/"/><xhtml:link rel="alternate" hreflang="x-default" href="${origin}/"/>`;
   if (request.method === 'GET' && path === '/sitemap.xml') return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"><url><loc>${origin}/</loc>${ALT}</url><url><loc>${origin}/zh/</loc>${ALT}</url><url><loc>${origin}/docs</loc></url><url><loc>${origin}/rating</loc></url></urlset>\n`, { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
