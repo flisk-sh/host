@@ -91,6 +91,9 @@ export async function stopHost(env, login, ref, { fetchImpl = fetch, providers =
   if (host.removed) return { ok: true, alreadyGone: true };
   const adapter = providers[parsed.provider];
   const key = adapter?.demo ? 'demo' : await providerKey(env, login, parsed.provider);
+  if (adapter && !adapter.demo && !key) {
+    return { status: 400, error: `connect ${adapter.label} first or delete ${parsed.id} directly in ${adapter.label}` };
+  }
   if (adapter && key) {
     try {
       await adapter.remove(key, parsed.id, { fetchImpl });

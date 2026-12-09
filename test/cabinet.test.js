@@ -193,5 +193,23 @@ describe('cabinet reloads', () => {
     const started = await post(env2, c2, '/console/hosts', { provider: 'demo', remember: '1' });
     expect(await started.text()).toContain('Host started');
     expect(await (await get(env2, c2, '/console?section=hosts')).text()).toContain('id="host-now">Demo');
+
+    // stopping a host after disconnecting its provider key refuses and keeps the host row (#118)
+    const env3 = mkEnv();
+    const c3 = await signIn(env3);
+    await post(env3, c3, '/console/providers/render/connect', { key: 'rnd_1234567890' });
+    const fetch1 = async (u) => new Response(JSON.stringify(String(u).includes('/owners') ? [{ owner: { id: 'o1' } }] : { service: { id: 'srv-1', serviceDetails: { url: 'https://x.onrender.com' } } }), { status: 200 });
+    await handle(new Request('https://host.test/console/hosts', { method: 'POST', headers: { cookie: c3, origin: 'https://host.test' }, body: new URLSearchParams({ provider: 'render' }) }), env3, { fetchImpl: fetch1 });
+    await post(env3, c3, '/console/providers/render/disconnect', {});
+    const stopPage = await post(env3, c3, '/console/hosts/host_render_srv-1/stop', {});
+    const stopHtml = await stopPage.text();
+    expect(stopHtml).not.toContain('Host stopped');
+    expect(stopHtml).toContain('Render');
+    expect(stopHtml).toContain('srv-1');
+    const keyHtml = await (await post(env3, c3, '/console/keys', { name: 'k118' })).text();
+    const apiToken = /host_[A-Za-z0-9_-]+/.exec(keyHtml)[0];
+    const apiDel = await handle(new Request('https://host.test/v1/hosts/host_render_srv-1', { method: 'DELETE', headers: { authorization: `Bearer ${apiToken}` } }), env3);
+    expect(apiDel.status).toBe(400);
+    expect((await apiDel.json()).error).toContain('srv-1');
   });
 });
