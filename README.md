@@ -27,13 +27,15 @@ The tests cover the catalog, cabinet API, ratings, security headers, and theme m
 
 ## Deploy
 
-Deploy the Worker with Wrangler:
+Create a D1 database (the committed `wrangler.toml` expects `flisk-inference`; update `database_name` and `database_id` in `wrangler.toml` for your own Cloudflare account), apply [`schema.sql`](schema.sql), and deploy the Worker with Wrangler:
 
 ```bash
+bunx wrangler@4 d1 create flisk-inference
+bunx wrangler@4 d1 execute flisk-inference --remote --file=schema.sql
 bunx wrangler@4 deploy
 ```
 
-Production deployment requires a D1 database named `host` (apply [`schema.sql`](schema.sql)), a GitHub OAuth app with callback `https://host.flisk.si/auth/callback`, and these secrets/variables:
+Production deployment also requires a GitHub OAuth app with callback `https://host.flisk.si/auth/callback`, and these secrets/variables:
 
 - `GITHUB_CLIENT_ID`
 - `GITHUB_CLIENT_SECRET`
