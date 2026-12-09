@@ -52,6 +52,9 @@ export async function connectProvider(env, login, provider, key) {
 }
 export async function disconnectProvider(env, login, provider) {
   await env.DB.prepare('DELETE FROM host_provider_keys WHERE login = ? AND provider = ?').bind(login, provider).run();
+  try {
+    await env.DB.prepare('DELETE FROM host_prefs WHERE login = ? AND default_provider = ?').bind(login, provider).run();
+  } catch {}
 }
 export async function listConnections(env, login) {
   const { results } = await env.DB.prepare('SELECT provider, hint, created FROM host_provider_keys WHERE login = ?').bind(login).all();
