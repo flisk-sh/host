@@ -41,7 +41,11 @@ Production deployment requires a D1 database named `host` (apply [`schema.sql`](
 - `PROVIDER_KEYS_SECRET` (32+ characters)
 - `PUBLIC_ORIGIN=https://host.flisk.si`
 
-Render, Fly, Koyeb, Northflank, Railway, and SnapDeploy connectors are marked untested in `src/providers/` (each has `untested: true` there), and the `ghcr.io/flisk-sh/fleetd` image is not published yet. Card needs differ: Fly and Koyeb need a card, Northflank needs one only to create a service, and Render, Railway, and SnapDeploy need none; see `src/hosts.json` and the "connector not run yet" tag in the cabinet. When a connector gets its first real run, remove `untested: true` and update this line in the same PR.
+Six provider connectors are currently marked `untested: true` in `src/providers/`: Fly, Koyeb, Northflank, Railway, Render, and SnapDeploy.
+
+Card needs differ by provider: Fly and Koyeb need a card, Northflank needs one only to create a service, and Render, Railway, and SnapDeploy need none; see `src/hosts.json`. Keep this README list in sync whenever the `untested` flags in `src/providers/` change.
+
+The `ghcr.io/flisk-sh/fleetd` image is not published yet.
 
 E2B is the first option a real run proved: fleet's E2B provider passed its full
 real-account check on 2026-11-13, and the catalog marks it **Use this**. E2B is
