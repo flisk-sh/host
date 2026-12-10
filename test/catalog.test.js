@@ -33,6 +33,14 @@ describe('host catalog', () => {
     expect(e2b.why).toContain('not a Docker host');
   });
 
+  test('Sevalla needs a card and says its credit runs out', () => {
+    const s = HOSTS.find((h) => h.id === 'sevalla');
+    expect(s.status).toBe('card');
+    expect(s.card).toBe(true);
+    expect(s.catch).toContain('$20');
+    expect(s.catch).toContain('not tried');
+  });
+
   test('the second pass entries are there with their catches', () => {
     const by = Object.fromEntries(HOSTS.map((h) => [h.id, h]));
     expect(by.railway.card).toBe(false);

@@ -41,7 +41,7 @@ Production deployment requires a D1 database named `host` (apply [`schema.sql`](
 - `PROVIDER_KEYS_SECRET` (32+ characters)
 - `PUBLIC_ORIGIN=https://host.flisk.si`
 
-Six provider connectors are currently marked `untested: true` in `src/providers/`: Fly, Koyeb, Northflank, Railway, Render, and SnapDeploy.
+Seven provider connectors are currently marked `untested: true` in `src/providers/`: Fly, Koyeb, Northflank, Railway, Render, Sevalla, and SnapDeploy. Why Sevalla is connected the way it is: [docs/adr/sevalla-provider.md](docs/adr/sevalla-provider.md).
 
 Check each provider's catalog entry for its individual requirements, as card requirements differ by provider. Keep this README list in sync whenever the `untested` flags in `src/providers/` change.
 

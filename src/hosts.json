@@ -120,6 +120,16 @@
     "url": "https://www.koyeb.com/docs/faqs/pricing"
   },
   {
+    "id": "sevalla",
+    "name": "Sevalla",
+    "status": "card",
+    "size": "H1 (0.3 CPU, 0.3 GB) from $5 a month; host starts S1 (0.5 CPU, 1 GB) at $10 a month",
+    "card": true,
+    "why": "Runs a Docker image as an application through its REST API (v3), with a public sevalla.app address, 20 locations including Frankfurt, and hibernation that stops billing while idle. By Kinsta.",
+    "catch": "Needs a card on sign-up. The free offer is a one-time $20 credit that expires after one month, not a forever-free machine; after that S1 costs $10 a month. Connector written from Sevalla's OpenAPI spec on 2026-12-11, not tried.",
+    "url": "https://sevalla.com/pricing/"
+  },
+  {
     "id": "fly",
     "name": "Fly.io",
     "status": "card",
