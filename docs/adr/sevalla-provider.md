@@ -25,10 +25,10 @@ Add `src/providers/sevalla.js` with the same contract as the other connectors (`
 2. `POST /applications` with the fleetd image.
 3. `POST /applications/{id}/env-vars`: `FLEETD_TOKEN` (marked secret) and `HOST=0.0.0.0`, runtime only. `PORT` is left to Sevalla, so the web process and the image agree without a port override.
 4. Find the web process and the `S1` size, and move the process to S1. The default H1 has 0.3 GB, which is under what fleetd needs. If S1 is not listed, keep the default.
-5. `POST /applications/{id}/deployments`.
-6. `GET /applications/{id}/domains`: return `https://<system domain>`.
+5. `POST /applications/{id}/deployments`, then `GET /applications/{id}/deployments/{deployment_id}` every 5 s until the status is `success`. `waiting`, `inProgress` (and a missing status) mean keep waiting; `failed`, `cancelled` and `skipped` are failures. The whole wait has a 120 s budget, because `create` runs inside one Worker request; that is at most 24 status checks, well under the Worker subrequest limit.
+6. `GET /applications/{id}/domains`, only after the deployment succeeded, retried within the same budget until a domain shows up: return `https://<system domain>`.
 
-If any step after the application exists fails, delete the application and report the original error.
+If any step after the application exists fails, including a failed deployment or running out of the budget, delete the application and report the original error. Host never records a host whose deployment did not succeed.
 
 The catalog entry is status `card`, with the $20 one-month credit as the catch.
 
@@ -44,8 +44,10 @@ The catalog entry is status `card`, with the $20 one-month credit as the catch.
 ## Risks
 
 - **Not tried on a real account,** like six of the other connectors. The tests pin the requests host sends, not Sevalla's answers.
-- **`ghcr.io/flisk-sh/fleetd` is not published yet,** so the deployment will fail until it is. Sevalla then marks the deployment failed. Host has already returned the address, so the cabinet shows a host that does not answer.
-- **The system domain may only appear after the first deployment.** If the domain list is still empty, `create` fails and cleans up. A real run will show whether host needs to poll.
+- **`ghcr.io/flisk-sh/fleetd` is not published yet,** so the deployment will fail until it is. `create` waits for the deployment result, so the user gets a "Sevalla refused: deployment ... ended with status \"failed\"" error and the application is deleted; no host is recorded and nothing keeps billing. Until the image is published, Sevalla cannot start a working host.
+- **A slow first deployment can hit the 120 s budget.** Pulling and starting the image usually takes less, but if it takes longer `create` reports a timeout and deletes the application, and the user can try again. A real run will show whether the budget is right.
+- **The system domain may only appear after the first deployment.** `create` asks for it only after the deployment succeeded and retries within the budget. If it still has not appeared, `create` fails and cleans up.
+- **If deleting the application fails** during cleanup, the original error is still reported, but the application may be left on the account; the user would have to delete it in the Sevalla dashboard.
 - **Cost:** S1 runs all the time unless the user turns on hibernation, so the $20 credit covers one month and then the card is billed.
 
 ## Revisit
