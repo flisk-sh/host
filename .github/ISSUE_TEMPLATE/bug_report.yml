@@ -1,0 +1,33 @@
+name: Bug report
+description: Report broken worker behavior, wrong provider data, or a console issue
+labels: ["bug"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: URL or endpoint
+      description: Which host.flisk.si page or API endpoint is affected?
+      placeholder: https://host.flisk.si/ or /v1/hosts
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Commands, requests, or UI clicks that trigger the bug
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: What should happen instead?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: What actually happened (output, status code, screenshot)?
+    validations:
+      required: true
