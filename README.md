@@ -49,11 +49,15 @@ Production deployment requires a D1 database named `host` (apply [`schema.sql`](
 
 Seven provider connectors are currently marked `untested: true` in `src/providers/`: Fly, Koyeb, Northflank, Railway, Render, Sevalla, and SnapDeploy. Sevalla waits up to 120 s for its first deployment to succeed before it returns a host, and deletes the application if the deployment fails or runs out of time; why it is connected this way: [docs/adr/sevalla-provider.md](docs/adr/sevalla-provider.md).
 
-Check each provider's catalog entry for its individual requirements, as card requirements differ by provider. Keep this README list in sync whenever the `untested` flags in `src/providers/` change.
+Card needs differ by provider: Fly and Koyeb need a card, Northflank needs one only to create a service, and Render, Railway, and SnapDeploy need none; see `src/hosts.json`. Keep this README list in sync whenever the `untested` flags in `src/providers/` change.
 
 The `ghcr.io/flisk-sh/fleetd` image is not published yet.
 
-E2B is the first option a real run proved: fleet's E2B provider passed its full real-account check on 2026-11-13, and the catalog marks it **Use this**. E2B is not a fleetd Docker host; fleet calls its sandbox API directly, so connect an E2B key in fleet instead. Every other entry in the catalog comes from the vendor's own pages and is marked as such.
+E2B is the first option a real run proved: fleet's E2B provider passed its full
+real-account check on 2026-11-13, and the catalog marks it **Use this**. E2B is
+not a fleetd Docker host; fleet calls its sandbox API directly, so connect an
+E2B key in fleet instead. Every other entry in the catalog comes from the
+vendor's own pages and is marked as such.
 
 ## Cabinet (host.flisk.si/console)
 
