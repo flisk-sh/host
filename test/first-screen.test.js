@@ -15,6 +15,15 @@ describe.each(['/', '/zh/'])('first screen of %s', (path) => {
     for (const id of ids) expect(html).toContain(`<article class="h" id="${id}">`);
   });
 
+  test('the headline breaks between phrases, not inside one', async () => {
+    const h1 = (await get(path)).match(/<h1>([\s\S]*?)<\/h1>/)[1];
+    expect(h1.split('<br>')).toEqual(path === '/' ? ['Run your AI agent', 'for free.'] : ['免费运行', '你的 AI 智能体。']);
+  });
+
+  test('the short list shows each description in full', async () => {
+    expect((await get(path)).match(/\.short li small\{[^}]*\}/)[0]).not.toMatch(/ellipsis|nowrap/);
+  });
+
   test('the quiet link reaches the full list', async () => {
     const html = await get(path);
     expect(html).toContain('<a class="quiet" href="#where">');

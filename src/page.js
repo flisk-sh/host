@@ -54,7 +54,7 @@ h1{font:600 clamp(36px,4.4vw,56px)/1.06 var(--head);letter-spacing:-.038em;margi
 .short h2{font-size:19px;margin:0 0 12px}.short ul{list-style:none;margin:0;padding:0}
 .short li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;margin:0;padding:11px 0;border-top:1px solid var(--line)}
 .short li a{font-weight:600;text-decoration:none}.short li a:hover{text-decoration:underline}
-.short li small{grid-column:1/-1;color:var(--dim);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.short li small{grid-column:1/-1;color:var(--dim);font-size:13px}
 .short p{margin:12px 0 0;font-size:13.5px;color:var(--dim)}
 .proof{display:flex;flex-wrap:wrap;gap:8px 40px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--dim)}
 .proof b{color:var(--ink);font-size:18px;font-weight:600;margin-right:4px}
