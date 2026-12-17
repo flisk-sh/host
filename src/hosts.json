@@ -43,21 +43,61 @@
     "id": "back4app",
     "name": "Back4app Containers",
     "status": "unchecked",
-    "size": "one free container (third-party report)",
+    "size": "0.25 shared vCPU, 256 MB, 100 GB of traffic a month",
     "card": false,
-    "why": "Reviews say the free container needs no card.",
-    "catch": "Only a third-party claim; its own pricing page shows nothing about it. Not tried, no connector yet.",
-    "url": "https://www.back4app.com/pricing/containers"
+    "why": "Its own pricing page lists a free container at $0 a month that runs your Dockerfile from GitHub, and its FAQ says \"no credit card required\".",
+    "catch": "256 MB is small: too little for fleetd. The page does not say whether a free container sleeps. Read on 2026-12-17, not tried, no connector yet.",
+    "url": "https://www.back4app.com/pricing/container-as-a-service"
   },
   {
     "id": "railway",
     "name": "Railway Free plan",
     "status": "unchecked",
-    "size": "$1 of usage a month, up to 1 vCPU and 0.5 GB per service, 3 services",
+    "size": "$5 of usage every month, 3 services, each up to 1 vCPU and 0.5 GB",
     "card": false,
-    "why": "The best lead from the 2026-12-01 pass. Its pricing page says \"No credit card required\" and \"The Free plan does not expire\". The API (GraphQL) makes a service from a Docker image, and each service gets a public domain. It sleeps when idle and wakes on the next request, so a script can wake it by calling its URL.",
-    "catch": "The $1 a month credit cannot keep 512 MB running all month, so it sleeps; the pages do not say what happens when the credit runs out. 0.5 GB is just under what fleetd likes. Docker images on the Free plan and the exact create calls are not tried by us. The separate one-time $5 trial lasts 30 days.",
-    "url": "https://railway.com/pricing"
+    "why": "The best free lead for a small server that has to stay on. Its docs say the Free plan gives $5 of usage every month with no credit card, and that a service which keeps sending outbound traffic, such as a bot holding a WebSocket, stays awake. By its own table $5 covers about 500 MB of memory around the clock, or 0.25 vCPU. It has an API (GraphQL) and gives each service a public domain.",
+    "catch": "Memory, CPU and traffic share the $5, and when it runs out every service stops until the next month. A service with no outbound traffic sleeps after 5 to 10 minutes and wakes on the next request. No custom domain for a container on the Free plan, and its fair-use policy bans running proxies. 0.5 GB is just under what fleetd likes. Read from its docs on 2026-12-17; our connector is not tried.",
+    "url": "https://docs.railway.com/pricing/free-plan"
+  },
+  {
+    "id": "altare",
+    "name": "Altare Always Free",
+    "status": "unchecked",
+    "size": "1.25 CPU, 4 GB, 15 GB of disk, 1 app slot",
+    "card": false,
+    "why": "The biggest free size in this list that is not a trial. Its pricing page says every team starts on Always Free, and it runs any Docker image as an app.",
+    "catch": "Its pages do not say whether sign-up asks for a card or whether a free app sleeps; they ask for a card only when you go past the plan. We found only one recommendation on X, and it gave other numbers than the vendor does. Read on 2026-12-17, not tried, no connector yet.",
+    "url": "https://altare.gg/pricing"
+  },
+  {
+    "id": "vpsfree",
+    "name": "VPSFree.io",
+    "status": "limited",
+    "size": "1 vCPU (30%), 192 MB, 3 GB of disk, shared IPv4 with 20 ports",
+    "card": false,
+    "why": "A small Linux server with root and Docker for just an email address. The page says no credit card and no identity check.",
+    "catch": "It runs 10 days, then stops unless you renew it by hand through a sponsor step, or pay $0.39 per 30 days. 192 MB is too little for fleetd. Read on 2026-12-17, not tried, no connector yet.",
+    "url": "https://vpsfree.io"
+  },
+  {
+    "id": "gratisvps",
+    "name": "GratisVPS",
+    "status": "limited",
+    "size": "2 vCPU, 2 GB, 40 GB of disk, 5 TB of traffic a month",
+    "card": false,
+    "why": "A whole virtual machine with root and Docker, and its page says no credit card, only an email address.",
+    "catch": "Free for 1 year, not forever. The only source is its own page, so check the operator before you put anything important there. Read on 2026-12-17, not tried, no connector yet.",
+    "url": "https://gratisvps.net/"
+  },
+  {
+    "id": "vpswala",
+    "name": "VPSWala Starter",
+    "status": "unchecked",
+    "size": "1 Arm vCPU, 2 GB, 500 MB of disk, 10 GB of traffic a month",
+    "card": false,
+    "why": "Its page calls the Starter server \"Always Free\" with no expiry and no card.",
+    "catch": "You must prove who you are with a school email, a GitHub profile or a company domain. 500 MB of disk leaves almost no room for a Docker image. The only source is its own page. Read on 2026-12-17, not tried, no connector yet.",
+    "url": "https://vpswala.org/"
   },
   {
     "id": "daytona",
