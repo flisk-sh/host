@@ -7,32 +7,30 @@ import zh from './copy/zh.json' with { type: 'json' };
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 export const CSS = `
-:root{--paper:#f7f5e4;--card:#fffef6;--ink:#171715;--dim:#6b6a5f;--green:#16a34a;--red:#b42318;--pill-line:rgba(23,23,21,.2);--pill-bg:rgba(23,23,21,.04);--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--sans:'Inter Tight',system-ui,sans-serif;--serif:Fraunces,Georgia,serif}
-@media (prefers-color-scheme:dark){:root{--paper:#121210;--card:#1a1a17;--ink:#f1efe0;--dim:#a09f92;--green:#4ade80;--red:#f97066;--pill-line:rgba(255,255,255,.2);--pill-bg:rgba(255,255,255,.05)}}
+:root{--paper:#f7f5e4;--card:#fffef6;--ink:#171715;--dim:#6b6a5f;--green:#16a34a;--red:#b42318;--pill-line:rgba(23,23,21,.2);--pill-bg:rgba(23,23,21,.04);--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--sans:'Inter Tight',system-ui,sans-serif;--head:var(--sans);--line:rgba(23,23,21,.14)}
+@media (prefers-color-scheme:dark){:root{--paper:#121210;--card:#1a1a17;--ink:#f1efe0;--dim:#a09f92;--green:#4ade80;--red:#f97066;--pill-line:rgba(255,255,255,.2);--pill-bg:rgba(255,255,255,.05);--line:rgba(241,239,224,.16)}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans)}
 a{color:inherit}.m{font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;font-size:12px}
-.frame{max-width:980px;margin:0 auto;padding:0 0 64px;border-left:1px solid var(--ink);border-right:1px solid var(--ink)}.pad{padding:0 16px}
-.top{display:flex;align-items:stretch;border-bottom:1px solid var(--ink);height:56px;position:relative}
-.top .brand{display:flex;align-items:center;padding:0 20px;text-decoration:none;border-right:1px solid var(--ink);font:800 23px/1 var(--serif);letter-spacing:-.015em;text-transform:none}
-.top .swp{display:flex;align-items:center;padding:0 14px;border-right:1px solid var(--ink)}
-.swp span{display:inline-flex;border:1px solid var(--ink);padding:3px;gap:3px;background:var(--card)}
-.swp a{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;text-decoration:none;color:var(--dim);transition:background .15s,color .15s}
-.swp a i{width:7px;height:7px;border:1px solid currentColor;flex-shrink:0}
-.swp a:hover{color:var(--ink);background:var(--paper)}
+.frame{max-width:1120px;margin:0 auto;padding:0 0 64px}.pad{padding:0 24px}a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.top{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);height:60px;padding:0 16px;position:relative}
+.top.m{text-transform:none;letter-spacing:0;font:14px/1.3 var(--sans)}
+.top .brand{display:flex;align-items:center;padding:0 12px 0 8px;text-decoration:none;font:600 19px/1 var(--head);letter-spacing:-.02em}
+.top .swp{display:flex;align-items:center}
+.swp span{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:3px}
+.swp a{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:5px 11px;text-decoration:none;color:var(--dim);transition:background .15s,color .15s}
+.swp a:hover{color:var(--ink)}
 .swp a.on{background:var(--ink);color:var(--paper)}
-.swp a.on i{background:#22c55e;border-color:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:swpulse 1.8s infinite}
-@keyframes swpulse{70%{box-shadow:0 0 0 6px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
-@media (prefers-reduced-motion:reduce){.swp a.on i{animation:none}}
+.swp a i{display:none}
 .top nav{display:flex;gap:22px;align-items:center;padding:0 20px;margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none}
 .top nav a{position:relative;text-decoration:none;padding:19px 0;white-space:nowrap}
-.top nav a::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .18s}
+.top nav a::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .18s}
 .top nav a:hover::after,.top nav a[aria-current]::after{transform:scaleX(1)}
-.top .cta{display:flex;align-items:center;gap:9px;padding:0 24px;background:var(--green);background-image:repeating-linear-gradient(135deg,transparent 0 7px,rgba(0,0,0,.07) 7px 10px);color:#04130a;font-weight:600;text-decoration:none;border-left:1px solid var(--ink)}
-.top .cta i{font-style:normal;display:inline-block;transition:transform .18s}.top .cta:hover i{transform:translateX(4px)}.top .cta:hover{background-color:#22c55e}
+.top .cta{display:flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);font-weight:500;text-decoration:none;white-space:nowrap}
+.top .cta i{font-style:normal;display:inline-block;transition:transform .18s}.top .cta:hover i{transform:translateX(4px)}.top .cta:hover{border-color:var(--ink)}
 /* Language picker: a pill before the CTA. Plain <details>, so it works without script; the script below closes it on Escape or an outside click. */
 .top .lang{position:relative;align-self:center;flex:0 0 auto;margin:0 12px 0 0}
-.top .lang>summary{list-style:none;display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 10px;white-space:nowrap;cursor:pointer;border:1px solid var(--pill-line);border-radius:999px;background:var(--pill-bg);color:var(--ink);transition:background .15s,border-color .15s}
+.top .lang>summary{list-style:none;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px 0 10px;white-space:nowrap;cursor:pointer;border:1px solid var(--pill-line);border-radius:999px;background:var(--pill-bg);color:var(--ink);transition:background .15s,border-color .15s}
 .top .lang>summary::-webkit-details-marker{display:none}
 .top .lang>summary svg{width:14px;height:14px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.2}
 .top .lang>summary:hover,.top .lang[open]>summary{background:var(--card);border-color:var(--ink)}
@@ -43,30 +41,40 @@ a{color:inherit}.m{font-family:var(--mono);text-transform:uppercase;letter-spaci
 .lang-menu a:hover{background:var(--paper)}
 .lang-menu a[aria-current="true"]{color:var(--green)}
 .lang-menu a[aria-current="true"]::after{content:"\\2713"}
-@media (max-width:600px){.top .brand{padding:0 12px}.top{height:auto;flex-wrap:wrap}.top .brand{height:54px}.top nav{display:none}.top .cta{margin-left:auto;height:54px}.top .swp{order:3;width:100%;border-right:0;border-top:1px solid var(--ink);padding:8px 12px}.swp span{display:flex;width:100%}.swp a{flex:1;justify-content:center;padding:7px 4px}.top nav{gap:14px;padding:0 12px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}.top nav a{white-space:nowrap}.top .cta{padding:0 14px}}
-@media (max-width:600px){.top .lang{margin:0 10px 0 auto}.top .cta{margin-left:0}}
+@media (max-width:600px){.top{height:auto;flex-wrap:wrap;padding:0 8px;row-gap:0}.top .brand{height:54px;padding:0 8px}.top nav{display:none}.top .lang{margin:0 4px 0 auto}.top .cta{padding:8px 13px}.top .swp{order:3;width:100%;border-top:1px solid var(--line);padding:8px 4px}.swp span{display:flex;width:100%}.swp a{flex:1;justify-content:center;padding:7px 4px}}
 /* Between 601px and 980px the product switcher moves to its own full-width row, so the bar holds the nav, the language pill and the CTA. */
-@media (max-width:980px) and (min-width:601px){.top{height:auto;flex-wrap:wrap}.top .brand{height:56px}.top .swp{order:3;width:100%;border-right:0;border-top:1px solid var(--ink);padding:8px 12px}.swp span{display:flex;width:100%}.swp a{flex:1;justify-content:center;padding:7px 4px}.top nav{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding:0 12px}}
-h1{font:800 clamp(34px,6vw,60px)/1.02 var(--serif);margin:48px 0 14px}h2{font:800 24px/1.1 var(--serif);margin:44px 0 12px}
-.lede{max-width:640px;color:var(--dim);font-size:17px}
-.flow{display:flex;align-items:stretch;gap:6px;margin:22px 0;max-width:560px}.flow>div{flex:1;min-width:0;border:1px solid var(--ink);background:var(--card);padding:10px 8px;text-align:center;font-weight:600;font-size:14px;line-height:1.25}.flow small{display:block;font-weight:400;font-size:11px;color:var(--dim);margin-top:3px}.flow>i{align-self:center;font-style:normal;font-size:20px;color:var(--dim)}
-.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 8px;font-size:15px}.links a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.fam{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--ink);margin:24px 0}.fam div{padding:14px;border-right:1px solid var(--ink)}.fam div:last-child{border:0}
-.fam b{display:block;font-family:var(--mono)}.fam span{color:var(--dim)}
-.hosts{display:grid;gap:0;border:1px solid var(--ink)}.h{padding:16px;border-bottom:1px solid var(--ink);background:var(--card)}.h:last-child{border:0}
-.h header{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}.h h3{margin:0;font-size:18px}
-.tag{font:500 11px/1 var(--mono);text-transform:uppercase;padding:4px 7px;border:1px solid var(--ink)}.tag.use{background:var(--green);color:#04130a;border-color:var(--green)}
-.h p{margin:6px 0 0}.h .c{color:var(--dim)}.h .sz{font-family:var(--mono);font-size:12px;color:var(--dim)}
-pre{background:#0a0a0e;color:#e8e8e0;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 var(--mono)}
-ol{padding-left:20px}li{margin:6px 0}code{font-family:var(--mono);font-size:13px}
+@media (max-width:980px) and (min-width:601px){.top{height:auto;flex-wrap:wrap}.top .brand{height:56px}.top .swp{order:3;width:100%;border-top:1px solid var(--line);padding:8px 0}.swp span{display:flex;width:100%}.swp a{flex:1;justify-content:center;padding:7px 4px}.top nav{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding:0 12px}}
+h1{font:600 clamp(36px,4.4vw,56px)/1.06 var(--head);letter-spacing:-.038em;margin:48px 0 16px;text-wrap:balance}h2{font:600 clamp(24px,2.6vw,32px)/1.15 var(--head);letter-spacing:-.025em;margin:72px 0 20px}
+.lede{max-width:640px;color:var(--dim);font-size:18px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding:72px 0 64px}
+.hero h1{margin:0 0 20px}.hero .lede{max-width:40ch;margin:0 0 28px}
+.hero .getkey{margin:0;gap:10px}.hero .keynote{margin:14px 0 0;color:var(--dim);font-size:13.5px}
+.quiet{display:inline-block;padding:13px 20px;border:1px solid var(--line);border-radius:999px;font-weight:500;text-decoration:none}.quiet:hover{border-color:var(--ink)}
+.short{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px 18px;box-shadow:0 30px 60px -34px rgba(23,23,21,.4);min-width:0}
+.short h2{font-size:19px;margin:0 0 12px}.short ul{list-style:none;margin:0;padding:0}
+.short li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;margin:0;padding:11px 0;border-top:1px solid var(--line)}
+.short li a{font-weight:600;text-decoration:none}.short li a:hover{text-decoration:underline}
+.short li small{grid-column:1/-1;color:var(--dim);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.short p{margin:12px 0 0;font-size:13.5px;color:var(--dim)}
+.proof{display:flex;flex-wrap:wrap;gap:8px 40px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--dim)}
+.proof b{color:var(--ink);font-size:18px;font-weight:600;margin-right:4px}
+.links{display:flex;flex-wrap:wrap;gap:6px 22px;margin:48px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:15px}.links a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.hosts{display:grid;gap:0;border-top:1px solid var(--line)}
+.h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:6px 32px;padding:24px 0;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+.h header{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.h h3{margin:0;font-size:18px;font-weight:600}
+.tag{display:inline-block;font:500 11px/1 var(--mono);text-transform:uppercase;padding:5px 9px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}.tag.use{background:var(--green);color:#04130a;border-color:var(--green)}
+.h p{margin:0 0 8px}.h .c{color:var(--dim);margin:0}.h .sz{font-family:var(--mono);font-size:12px;color:var(--dim)}
+pre{background:#0a0a0e;color:#e8e8e0;padding:16px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 var(--mono)}
+ol{padding-left:20px;max-width:820px}li{margin:6px 0}code{font-family:var(--mono);font-size:13px}
 .note{color:var(--dim);font-size:13px;margin-top:28px}
 .getkey{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:18px 0}.getkey span{color:var(--dim);font-size:14px}
-.btn-key{display:inline-block;background:var(--green);color:#04130a;font-weight:600;font-size:16px;padding:12px 22px;border:1px solid var(--ink);text-decoration:none}.btn-key:hover{background:#22c55e}
+.btn-key{display:inline-block;background:#15803d;color:#fff;font-weight:600;font-size:16px;padding:12px 22px;border:1px solid #15803d;border-radius:999px;text-decoration:none}.btn-key:hover{background:#166534}
 @property --next-cta-angle{syntax:'<angle>';inherits:false;initial-value:0deg}
 @keyframes next-cta-spin{to{--next-cta-angle:360deg}}
-.next-cta{border:2px solid transparent;background:linear-gradient(var(--green),var(--green)) padding-box,conic-gradient(from var(--next-cta-angle),#ef4444,#f59e0b,#eab308,#22c55e,#3b82f6,#8b5cf6,#ef4444) border-box;animation:next-cta-spin 3s linear infinite}.next-cta:hover{background:linear-gradient(#22c55e,#22c55e) padding-box,conic-gradient(from var(--next-cta-angle),#ef4444,#f59e0b,#eab308,#22c55e,#3b82f6,#8b5cf6,#ef4444) border-box}
+.next-cta{border:2px solid transparent;background:linear-gradient(#15803d,#15803d) padding-box,conic-gradient(from var(--next-cta-angle),#ef4444,#f59e0b,#eab308,#22c55e,#3b82f6,#8b5cf6,#ef4444) border-box;animation:next-cta-spin 3s linear infinite}.next-cta:hover{background:linear-gradient(#166534,#166534) padding-box,conic-gradient(from var(--next-cta-angle),#ef4444,#f59e0b,#eab308,#22c55e,#3b82f6,#8b5cf6,#ef4444) border-box}
 @media (prefers-reduced-motion:reduce){.next-cta{animation:none;--next-cta-angle:135deg}}
-@media (max-width:640px){.fam{grid-template-columns:1fr}.fam div{border-right:0;border-bottom:1px solid var(--ink)}}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:36px;padding:36px 0 40px}}
+@media (max-width:640px){.pad{padding:0 16px}h1{font-size:34px}.lede{font-size:16.5px}.h{grid-template-columns:minmax(0,1fr)}.short{padding:18px 16px}}
 `;
 
 // Primary button: GitHub sign-in, then straight to the keys page. /auth/start ignores the utm params.
@@ -114,7 +122,7 @@ export const topbar = ({ name, nav, cta, sw = [], current = '', lang = 'en', pat
 
 export const SWITCH = (on) => [['https://fleet.flisk.si', 'fleet', on === 'fleet'], ['https://fleet.flisk.si/podlytics', 'podlytics'], ['/', 'host', on === 'host']];
 export const SITE_NAV = [['/rating', 'Rating'], ['/#setup', 'Set up'], ['/docs', 'API'], ['https://inference.flisk.si', 'Inference'], ['https://github.com/flisk-sh/fleet/tree/main/fleetd', 'fleetd']];
-export const FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">';
+export const FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">';
 export const FONT_PRECONNECT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>';
 const HOST_IMAGE = 'https://raw.githubusercontent.com/flisk-sh/flisk-emoji/main/apps/png/host-512.png';
 const THEME_COLOR_META = '<meta name="theme-color" content="#f7f5e4"><meta name="theme-color" content="#f7f5e4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)">';
@@ -139,15 +147,15 @@ ${FONT_PRECONNECT}${FONTS}<style>${CSS}${extraCss}</style><script defer data-dom
 ${topbar({ name: 'Host', sw: SWITCH('host'), nav: SITE_NAV, cta, path })}${body}</div></body></html>`;
 
 const RATING_CSS = `
-.rt{width:100%;border-collapse:collapse;border:1px solid var(--ink);background:var(--card);font-size:14px}
-.rt th,.rt td{padding:9px 10px;border-bottom:1px solid var(--ink);text-align:left;vertical-align:top}
+.rt{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--card);font-size:14px}
+.rt th,.rt td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .rt th{font:500 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--paper)}
-.rt td.n{font-family:var(--mono);text-align:right}.rt .sc{font:800 20px/1 var(--serif)}
+.rt td.n{font-family:var(--mono);text-align:right}.rt .sc{font:600 20px/1 var(--head)}
 .rt tr.both td{background:color-mix(in srgb,var(--green) 12%,var(--card))}
 .y{color:var(--green);font-weight:600}.no{color:var(--red);font-weight:600}.q{color:var(--dim)}
 .rt small{display:block;color:var(--dim);font-size:12px;margin-top:3px}
 .wrap{overflow-x:auto;margin:0 -16px;padding:0 16px}
-.flt{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 14px}.flt label{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--ink);padding:6px 10px;background:var(--card);cursor:pointer}
+.flt{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 14px}.flt label{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:var(--card);cursor:pointer}
 @media (max-width:700px){.rt .hide{display:none}}
 `;
 const yn = (v, yes, no) => (v === true ? `<span class="y">${yes}</span>` : v === false ? `<span class="no">${no}</span>` : '<span class="q">?</span>');
@@ -198,19 +206,28 @@ export function hostsPage(origin = 'https://host.flisk.si', lang = 'en') {
   const nav = [['/rating', c.nav[0]], [`${c.path}#setup`, c.nav[1]], ['/docs', c.nav[2]], ['https://inference.flisk.si', 'Inference'], ['https://github.com/flisk-sh/fleet/tree/main/fleetd', 'fleetd']];
   const fleetRepo = 'https://github.com/flisk-sh/fleet/tree/main/fleetd';
   const li = (a) => a.map((t) => `<li>${t}</li>`).join('\n');
+  // The short list is the list itself, cut to what most people want first: free to start with no card.
+  const noCard = HOSTS.filter((h) => h.card === false && h.status !== 'paid');
+  const short = noCard.slice(0, 4).map((h) => {
+    const x = isZh ? ZH_HOSTS[h.id] || h : h;
+    return `<li><a href="#${esc(h.id)}">${esc(h.name)}</a><span class="tag ${esc(h.status)}">${esc(isZh ? ZH_LABEL[h.status] : LABEL[h.status])}</span><small>${esc(x.size)}</small></li>`;
+  }).join('');
   return `<!doctype html><html lang="${c.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 ${headMetadata({ title: c.title, description: c.description, canonical: new URL(c.path, origin).href, alternates: hreflangLinks(origin) })}
 <link rel="icon" href="${FAVICON_PATH}"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-${FONT_PRECONNECT}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+${FONT_PRECONNECT}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>${CSS}</style><script defer data-domain="host.flisk.si" src="https://flisk.sh/a.js"></script><script src="https://flisk.si/assets/bar.js" data-product="Host" data-icon="host" data-accent="#16a34a" data-free-key data-key-url="/console?section=keys" data-text="Free places to run your own agent pods." defer></script></head><body><div class="frame">
 ${topbar({ name: 'Host', sw: SWITCH('host'), nav, cta: ['/console', c.cta], lang: isZh ? 'zh' : 'en', path: c.path })}<div class="pad">
+<section class="hero"><div>
 <h1>${c.h1}</h1>
 <p class="lede">${c.lede}</p>
-<p class="getkey"><a class="btn-key next-cta" data-next-cta href="${FREE_KEY_HREF}">${c.key}</a><span>${c.keyNote}</span></p>
-<div class="flow">${c.flow.map(([a, b]) => `<div>${a}<small>${b}</small></div>`).join('<i>→</i>')}</div>
-<div class="links"><a href="#setup">${c.links[0]}</a><a href="${fleetRepo}">${c.links[1]}</a><a href="https://fleet.flisk.si">${c.links[2]}</a><a href="https://inference.flisk.si">${c.links[3]}</a></div>
-<div class="fam">${c.fam.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>
-<h2>${c.where}</h2>
+<p class="getkey"><a class="btn-key next-cta" data-next-cta href="${FREE_KEY_HREF}">${c.key}</a><a class="quiet" href="#where">${c.seeAll}</a></p>
+<p class="keynote">${c.keyNote}</p>
+</div>
+<div class="short"><h2>${c.shortTitle}</h2><ul>${short}</ul><p>${c.shortNote}</p></div>
+</section>
+<div class="proof"><span><b>${HOSTS.length}</b> ${c.factAll}</span><span><b>${noCard.length}</b> ${c.factNoCard}</span><span>${c.factChecked.replace('{checked}', esc(CHECKED))}</span></div>
+<h2 id="where">${c.where}</h2>
 <div class="hosts">${rows}</div>
 <p class="note">${c.note1.replace('{rating}', `<a href="/rating">${c.ratingLink}</a>`)}</p><p class="note">${c.note2.replace('{checked}', esc(CHECKED))}</p>
 <h2 id="setup">${c.setup}</h2>
@@ -219,5 +236,6 @@ ${topbar({ name: 'Host', sw: SWITCH('host'), nav, cta: ['/console', c.cta], lang
 <p class="note">${c.benchNote}</p>
 <ol>${li(c.benchSteps)}</ol>
 <p class="note">${c.benchEnd}</p>
+<div class="links"><a href="#setup">${c.links[0]}</a><a href="${fleetRepo}">${c.links[1]}</a><a href="https://fleet.flisk.si">${c.links[2]}</a><a href="https://inference.flisk.si">${c.links[3]}</a></div>
 </div></div></body></html>`;
 }
