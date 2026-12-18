@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test';
+import { readFileSync } from 'node:fs';
 import { handle } from '../src/index.js';
+import { fakeD1 } from './d1.js';
 import { HOSTS } from '../src/hosts.js';
 import { shell } from '../src/page.js';
 
@@ -167,5 +169,43 @@ describe('public API docs', () => {
     const html = await res.text();
     expect(html).toContain('/v1/hosts');
     expect(html).toContain('<title>Host API docs</title>');
+  });
+});
+
+describe('malformed percent escapes in host refs (#124)', () => {
+  test('GET, DELETE and console stop answer 404 / no such host instead of throwing URIError', async () => {
+    const env = {
+      DB: fakeD1(readFileSync(new URL('../schema.sql', import.meta.url), 'utf8')),
+      SESSION_SECRET: 's'.repeat(32),
+      PROVIDER_KEYS_SECRET: 'p'.repeat(40),
+      DEV_LOGIN: 'tester',
+      PUBLIC_ORIGIN: 'https://host.test',
+    };
+    const origin = 'https://host.test';
+    const cookie = (await handle(new Request(`${origin}/auth/start?next=/console`), env)).headers.get('set-cookie').split(';')[0];
+    const keyHtml = await (await handle(new Request(`${origin}/console/keys`, {
+      method: 'POST',
+      headers: { cookie, origin },
+      body: new URLSearchParams({ name: 'k' }),
+    }), env)).text();
+    const key = /host_[A-Za-z0-9_-]+/.exec(keyHtml)[0];
+    const auth = { authorization: `Bearer ${key}` };
+
+    for (const bad of ['%', '%ZZ', '%E0%A4', 'host_demo_x%41']) {
+      const getRes = await handle(new Request(`${origin}/v1/hosts/${bad}`, { headers: auth }), env);
+      expect(getRes.status).toBe(404);
+      expect(await getRes.json()).toEqual({ error: 'no such host' });
+
+      const delRes = await handle(new Request(`${origin}/v1/hosts/${bad}`, { method: 'DELETE', headers: auth }), env);
+      expect(delRes.status).toBe(404);
+      expect(await delRes.json()).toEqual({ error: 'no such host' });
+
+      const stopRes = await handle(new Request(`${origin}/console/hosts/${bad}/stop`, {
+        method: 'POST',
+        headers: { cookie, origin },
+      }), env);
+      expect(stopRes.status).toBe(200);
+      expect(await stopRes.text()).toContain('no such host');
+    }
   });
 });
