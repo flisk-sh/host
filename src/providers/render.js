@@ -30,7 +30,10 @@ export default {
     });
     const id = svc?.service?.id || svc?.id;
     const url = svc?.service?.serviceDetails?.url || svc?.serviceDetails?.url;
-    if (!id || !url) throw new Error('Render returned no service id or url');
+    if (!id || !url) {
+      if (id) await call(fetchImpl, `${API}/services/${encodeURIComponent(id)}`, { method: 'DELETE', headers: auth(key) }).catch(() => {});
+      throw new Error('Render returned no service id or url');
+    }
     return { id, url };
   },
   async remove(key, id, { fetchImpl = fetch } = {}) {

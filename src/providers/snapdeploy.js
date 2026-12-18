@@ -27,9 +27,14 @@ export default {
     const id = box?.id || box?.containerId;
     if (!id) throw new Error('SnapDeploy returned no container id');
     // A public image is created stopped: start it. A 402 means the free hours are used up, so it is not retried.
-    const started = await call(fetchImpl, `${API}/containers/${encodeURIComponent(id)}/start`, { method: 'POST', headers: auth(key) });
-    const url = box?.url || started?.url || started?.container?.url || `https://${name}.containers.snapdeploy.app`;
-    return { id: String(id), url };
+    try {
+      const started = await call(fetchImpl, `${API}/containers/${encodeURIComponent(id)}/start`, { method: 'POST', headers: auth(key) });
+      const url = box?.url || started?.url || started?.container?.url || `https://${name}.containers.snapdeploy.app`;
+      return { id: String(id), url };
+    } catch (e) {
+      await call(fetchImpl, `${API}/containers/${encodeURIComponent(id)}`, { method: 'DELETE', headers: auth(key) }).catch(() => {});
+      throw e;
+    }
   },
   async remove(key, id, { fetchImpl = fetch } = {}) {
     try {

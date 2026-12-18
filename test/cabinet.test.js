@@ -166,7 +166,26 @@ describe('cabinet reloads', () => {
     const forbidden = async () => new Response(JSON.stringify({ message: 'INTERACTIVE_SESSION_REQUIRED' }), { status: 403 });
     await expect(sd.remove('k', 'c9', { fetchImpl: forbidden })).rejects.toThrow('delete it in the SnapDeploy dashboard');
     const noFreeHours = async (url) => new Response('{}', { status: url.endsWith('/start') ? 402 : 200 });
-    await expect(sd.create('k', { name: 'h2', token: 't' }, { fetchImpl: async (u, i) => (u.endsWith('/containers') ? new Response('{"id":"c1"}', { status: 200 }) : noFreeHours(u)) })).rejects.toThrow('HTTP 402');
+    const sdSeen = [];
+    await expect(sd.create('k', { name: 'h2', token: 't' }, {
+      fetchImpl: async (u, i) => {
+        sdSeen.push(`${i?.method || 'GET'} ${u}`);
+        return u.endsWith('/containers') ? new Response('{"id":"c1"}', { status: 200 }) : noFreeHours(u);
+      },
+    })).rejects.toThrow('HTTP 402');
+    expect(sdSeen).toContain('DELETE https://snapdeploy.dev/api/mobile/containers/c1');
+
+    const { default: render } = await import('../src/providers/render.js');
+    const renderSeen = [];
+    await expect(render.create('k', { name: 'r1', token: 't' }, {
+      fetchImpl: async (u, i) => {
+        renderSeen.push(`${i?.method || 'GET'} ${u}`);
+        if (u.includes('/owners')) return new Response(JSON.stringify([{ owner: { id: 'o1' } }]), { status: 200 });
+        if (i?.method === 'POST') return new Response(JSON.stringify({ service: { id: 'srv-1' } }), { status: 200 });
+        return new Response('{}', { status: 200 });
+      },
+    })).rejects.toThrow('Render returned no service id or url');
+    expect(renderSeen).toContain('DELETE https://api.render.com/v1/services/srv-1');
   });
 
   test('provider picker: lists providers with their catch, saves a default, start uses it', async () => {
