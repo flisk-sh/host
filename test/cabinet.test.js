@@ -193,5 +193,16 @@ describe('cabinet reloads', () => {
     const started = await post(env2, c2, '/console/hosts', { provider: 'demo', remember: '1' });
     expect(await started.text()).toContain('Host started');
     expect(await (await get(env2, c2, '/console?section=hosts')).text()).toContain('id="host-now">Demo');
+
+    // disconnecting the default provider clears it from host_prefs and "Your pods run on" (#125)
+    const env3 = mkEnv();
+    const c3 = await signIn(env3);
+    await post(env3, c3, '/console/providers/render/connect', { key: 'rnd_1234567890' });
+    await post(env3, c3, '/console/default', { provider: 'render' });
+    expect(await (await get(env3, c3, '/console?section=hosts')).text()).toContain('id="host-now">Render');
+    await post(env3, c3, '/console/providers/render/disconnect', {});
+    const afterDisconnect = await (await get(env3, c3, '/console?section=hosts')).text();
+    expect(afterDisconnect).toContain('id="host-now">not chosen yet');
+    expect(afterDisconnect).not.toContain('id="host-now">Render');
   });
 });

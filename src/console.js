@@ -51,7 +51,7 @@ function pickerHtml({ connections, defaultProvider, canConnect }) {
 
 function hostsSection({ hosts, connections, defaultProvider, canConnect, notice, error, fresh }) {
   const live = hosts.filter((h) => !h.removed);
-  const defLabel = defaultProvider && PROVIDERS[defaultProvider] ? PROVIDERS[defaultProvider].label : null;
+  const defLabel = defaultProvider && PROVIDERS[defaultProvider] && (PROVIDERS[defaultProvider].demo || connections[defaultProvider]) ? PROVIDERS[defaultProvider].label : null;
   const form = `<form method="post" action="/console/hosts" id="picker"><div class="picker" role="radiogroup" aria-label="Hosting provider">${pickerHtml({ connections, defaultProvider, canConnect })}</div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px"><button class="btn g" type="submit">Start a pod host</button><button class="btn o" type="submit" formaction="/console/default">Set as default</button></div></form>`;
   const rows = live
