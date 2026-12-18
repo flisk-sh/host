@@ -13,7 +13,7 @@ bun install
 bun scripts/dev.mjs
 ```
 
-The local server uses a demo provider, a fake database, and automatic sign-in, so no OAuth application or provider keys are needed for a first run. Open the URL printed by Wrangler to try the cabinet locally.
+The local server uses a demo provider, a fake database, and automatic sign-in, so no OAuth application or provider keys are needed for a first run. Open the URL printed by `bun scripts/dev.mjs` (for example `http://localhost:8798`) to try the cabinet locally.
 
 ## Test
 
