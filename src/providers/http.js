@@ -1,4 +1,16 @@
 export const UA = 'host/0.1 (+https://host.flisk.si)';
+// An HTML error page's tags become spaces. Only a real tag (`<p>`, `</div>`, `<a href=..>`) is a tag: a lone `<`, as in
+// `quota < 10`, `x<limit` or `abc<`, is text and stays. Repeated until nothing changes, so no tag is left by a removal.
+const TAG = /<\/?[a-z][^<>]*>/gi;
+export function stripTags(s) {
+  let prev;
+  do {
+    prev = s;
+    s = s.replace(TAG, ' ');
+  } while (s !== prev);
+  return s;
+}
+
 // One fetch helper for every adapter: JSON in, JSON out, and an error naming the HTTP status and the provider's message.
 export async function call(fetchImpl, url, { method = 'GET', headers = {}, body } = {}) {
   const res = await fetchImpl(url, {
@@ -14,7 +26,7 @@ export async function call(fetchImpl, url, { method = 'GET', headers = {}, body 
     data = null;
   }
   if (!res.ok) {
-    const msg = data?.message || data?.error?.message || (typeof data?.error === 'string' ? data.error : '') || String(text).split("<").map((part, i) => (!i ? part : /^[\s\d=-]/.test(part) ? "<" + part : ' ' + part.slice(part.indexOf(">") + 1))).join("").trim().slice(0, 160);
+    const msg = data?.message || data?.error?.message || (typeof data?.error === 'string' ? data.error : '') || stripTags(String(text)).trim().slice(0, 160);
     const err = new Error(`HTTP ${res.status}${msg ? `: ${msg}` : ''}`);
     err.status = res.status;
     throw err;
