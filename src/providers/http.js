@@ -14,7 +14,7 @@ export async function call(fetchImpl, url, { method = 'GET', headers = {}, body 
     data = null;
   }
   if (!res.ok) {
-    const msg = data?.message || data?.error?.message || (typeof data?.error === 'string' ? data.error : '') || String(text).replace(/<[^>]*>/g, ' ').trim().slice(0, 160);
+    const msg = data?.message || data?.error?.message || (typeof data?.error === 'string' ? data.error : '') || String(text).split("<").map((part, i) => (!i ? part : /^[\s\d=-]/.test(part) ? "<" + part : ' ' + part.slice(part.indexOf(">") + 1))).join("").trim().slice(0, 160);
     const err = new Error(`HTTP ${res.status}${msg ? `: ${msg}` : ''}`);
     err.status = res.status;
     throw err;
