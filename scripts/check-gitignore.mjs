@@ -1,4 +1,12 @@
 import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+
+// Run git from a fixed directory, never from whatever PATH happens to hold.
+const GIT = ['/usr/bin/git', '/usr/local/bin/git', '/opt/homebrew/bin/git'].find(existsSync);
+if (!GIT) {
+  console.error('git not found in /usr/bin, /usr/local/bin or /opt/homebrew/bin');
+  process.exit(1);
+}
 
 // Install artifacts, build output, logs and local secrets must never be staged by git add ..
 const PATHS = [
@@ -12,7 +20,7 @@ const PATHS = [
 const missing = [];
 for (const path of PATHS) {
   try {
-    execFileSync('git', ['check-ignore', '-q', path], { stdio: 'ignore' });
+    execFileSync(GIT, ['check-ignore', '-q', path], { stdio: 'ignore' });
   } catch {
     missing.push(path);
   }
