@@ -33,7 +33,7 @@ bun -e 'import { handle } from "./src/index.js"; const html = await (await handl
 
 ## Deploy
 
-Deploy the Worker with Wrangler:
+Merging to `main` deploys host.flisk.si by itself: [`deploy.yml`](.github/workflows/deploy.yml) runs the tests, applies `schema.sql` and `migrations/`, deploys and checks the live site. To deploy your own copy with Wrangler:
 
 ```bash
 bunx wrangler@4 deploy
