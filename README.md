@@ -25,10 +25,10 @@ bun test
 
 The tests cover the catalog, cabinet API, ratings, security headers, and theme metadata.
 
-Refresh `bench/five-second.json` after catalog changes that affect the first screen:
+Refresh `docs/bench/five-second.json` after catalog changes that affect the first screen:
 
 ```bash
-bun -e 'import { handle } from "./src/index.js"; const html = await (await handle(new Request("https://host.flisk.si/"))).text(); const start = html.indexOf("<h1>"); const nfEnd = html.indexOf("</article>", html.indexOf("id=\"northflank\"")) + "</article>".length; await Bun.write("bench/five-second.json", JSON.stringify({ measuredAt: new Date().toISOString(), entries: [{ page: "http://localhost:8798/", width: 375, height: 812, html: html.slice(start, nfEnd) }] }, null, 2) + "\n");'
+bun -e 'import { handle } from "./src/index.js"; const html = await (await handle(new Request("https://host.flisk.si/"))).text(); const start = html.indexOf("<h1>"); const nfEnd = html.indexOf("</article>", html.indexOf("id=\"northflank\"")) + "</article>".length; await Bun.write("docs/bench/five-second.json", JSON.stringify({ measuredAt: new Date().toISOString(), entries: [{ page: "http://localhost:8798/", width: 375, height: 812, html: html.slice(start, nfEnd) }] }, null, 2) + "\n");'
 ```
 
 ## Deploy
