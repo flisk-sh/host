@@ -1,4 +1,12 @@
 import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+
+// Absolute path from fixed system directories, so the PATH variable is never searched.
+const GIT = ['/usr/bin/git', '/usr/local/bin/git', '/opt/homebrew/bin/git', '/bin/git'].find((p) => existsSync(p));
+if (!GIT) {
+  console.error('git not found in a fixed system directory');
+  process.exit(1);
+}
 
 // Install artifacts, build output, logs and local secrets must never be staged by git add ..
 const PATHS = [
@@ -12,7 +20,7 @@ const PATHS = [
 const missing = [];
 for (const path of PATHS) {
   try {
-    execFileSync('git', ['check-ignore', '-q', path], { stdio: 'ignore' });
+    execFileSync(GIT, ['check-ignore', '-q', path], { stdio: 'ignore' });
   } catch {
     missing.push(path);
   }
