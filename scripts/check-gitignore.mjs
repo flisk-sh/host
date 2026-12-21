@@ -9,10 +9,12 @@ const PATHS = [
   '.dev.vars',
   '.wrangler/',
 ];
+// Absolute path, so a directory placed on PATH cannot stand in for git.
+const GIT = '/usr/bin/git';
 const missing = [];
 for (const path of PATHS) {
   try {
-    execFileSync('git', ['check-ignore', '-q', path], { stdio: 'ignore' });
+    execFileSync(GIT,['check-ignore', '-q', path], { stdio: 'ignore' });
   } catch {
     missing.push(path);
   }
