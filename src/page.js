@@ -175,7 +175,7 @@ export function ratingPage(rows, rated) {
     title: 'Sandbox rating: no card, with a link',
     description: 'Hosted sandbox providers ranked by two things: can you start with no credit card, and does the sandbox give you a public link to your app.',
     extraCss: RATING_CSS,
-    body: `<div class="pad">
+    body: `<main class="pad">
 <h1>Sandboxes with no card and a link.</h1>
 <p class="lede">Every hosted sandbox we know, ranked by the two things that matter for a free pod: can you start <b>without a credit card</b>, and does the sandbox give you a <b>public link</b> to the app inside it, the way Upstash Box does. Green rows have both.</p>
 <div class="flt m"><label><input type="checkbox" id="fc"> No card only</label><label><input type="checkbox" id="fl"> Link only</label></div>
@@ -183,7 +183,7 @@ export function ratingPage(rows, rated) {
 ${body}
 </tbody></table></div>
 <p class="note">Score out of 100: no card 50, link 40, free credit up to 10 ($1 a point). "?" means the vendor's pages did not say; it scores less than a yes. Read from each vendor's own pricing, sign-up and docs pages on ${esc(rated)}, not tried by sign-up unless the provider is marked "in fleet". Inspired by <a href="https://orble.tech/sandboxes" rel="noopener">orble.tech/sandboxes</a>. As JSON: <a href="/v1/sandbox-rating">/v1/sandbox-rating</a>.</p>
-</div>
+</main>
 <script>(()=>{const c=document.getElementById('fc'),l=document.getElementById('fl');const f=()=>document.querySelectorAll('.rt tbody tr').forEach(r=>{r.hidden=(c.checked&&r.dataset.card!=='1')||(l.checked&&r.dataset.link!=='1')});c.onchange=l.onchange=f})();</script>`,
   });
 }
@@ -217,7 +217,7 @@ ${headMetadata({ title: c.title, description: c.description, canonical: new URL(
 <link rel="icon" href="${FAVICON_PATH}"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${FONT_PRECONNECT}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>${CSS}</style><script defer data-domain="host.flisk.si" src="https://flisk.sh/a.js"></script><script src="https://flisk.si/assets/bar.js" data-product="Host" data-icon="host" data-accent="#16a34a" data-free-key data-key-url="/console?section=keys" data-text="Free places to run your own agent pods." defer></script></head><body><div class="frame">
-${topbar({ name: 'Host', sw: SWITCH('host'), nav, cta: ['/console', c.cta], lang: isZh ? 'zh' : 'en', path: c.path })}<div class="pad">
+${topbar({ name: 'Host', sw: SWITCH('host'), nav, cta: ['/console', c.cta], lang: isZh ? 'zh' : 'en', path: c.path })}<main class="pad">
 <section class="hero"><div>
 <h1>${c.h1}</h1>
 <p class="lede">${c.lede}</p>
@@ -237,5 +237,5 @@ ${topbar({ name: 'Host', sw: SWITCH('host'), nav, cta: ['/console', c.cta], lang
 <ol>${li(c.benchSteps)}</ol>
 <p class="note">${c.benchEnd}</p>
 <div class="links"><a href="#setup">${c.links[0]}</a><a href="${fleetRepo}">${c.links[1]}</a><a href="https://fleet.flisk.si">${c.links[2]}</a><a href="https://inference.flisk.si">${c.links[3]}</a></div>
-</div></div></body></html>`;
+</main></div></body></html>`;
 }
