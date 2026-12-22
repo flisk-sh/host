@@ -1,19 +1,22 @@
 # Privacy
 
-<!-- gel:privacy facts=5d318528 -->
+<!-- gel:privacy facts=c1f3494a -->
 
-This page says what this app stores and who it talks to. GEL wrote it from what the code does, so it only lists what the code shows.
+This page says what this app stores and who it talks to. GEL wrote it from what the code does, so it only lists what the code shows. Where GEL could not read a fact, the page says so.
 
 ## What is stored
 
-Not found in the code.
+The database holds these tables and fields:
+
+- `host_hosts`: created, login, n, provider, ref, removed, sealed_token, url
+- `host_keys`: created, hash, hint, id, last_used, login, name
+- `host_people`: checked, github_id, login
+- `host_prefs`: default_provider, login, updated
+- `host_provider_keys`: created, hint, login, provider, sealed
 
 ## Cookies
 
-The app sets these cookies:
-
-- `__Host-flisk_host`: who is signed in, kept for 7 days
-- `__Host-flisk_host_state`: a sign-in that has started, kept for 600 seconds
+GEL found no cookie names in the code it can read. This does not mean no cookie is set: a name built at run time is unread.
 
 ## Other services
 
@@ -25,11 +28,11 @@ The code calls or loads these hosts:
 
 ## Signing in
 
-Sign-in goes through login.flisk.si, which uses github.com (GitHub).
+Sign-in goes through login.flisk.si (GitHub).
 
 ## What is public
 
-Not found in the code.
+GEL found nothing here in the code it can read.
 
 ## Contact
 
