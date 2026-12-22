@@ -1,6 +1,6 @@
 # Privacy
 
-<!-- gel:privacy facts=aa71dbf8 -->
+<!-- gel:privacy facts=5d318528 -->
 
 This page says what this app stores and who it talks to. GEL wrote it from what the code does, so it only lists what the code shows.
 
@@ -10,9 +10,11 @@ Not found in the code.
 
 ## Cookies
 
-The app sets these cookies: `host_next`, `host_sess`, `host_state`.
+The app sets these cookies:
 
-Lifetime found in the code: 600 seconds, 7 days.
+- `host_next`: kept for 600 seconds
+- `host_sess`: kept for 7 days
+- `host_state`: kept for 600 seconds
 
 ## Other services
 
@@ -34,4 +36,4 @@ Not found in the code.
 
 Questions or a request to remove your data: open an issue at https://github.com/flisk-sh/host/issues.
 
-Last generated: 2026-12-20
+Last generated: 2026-12-22
