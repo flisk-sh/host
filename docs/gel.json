@@ -47,7 +47,8 @@
     "vite-client-types": "report",
     "endowment": "report",
     "workflow-pipe-to-shell": "report",
-    "shared-files": "report"
+    "shared-files": "report",
+    "third-party-hosts": "report"
   },
   "next_cta": {
     "rendered": {
