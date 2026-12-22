@@ -1,6 +1,6 @@
 # Privacy
 
-<!-- gel:privacy facts=c1f3494a -->
+<!-- gel:privacy facts=d46176d7 -->
 
 This page says what this app stores and who it talks to. GEL wrote it from what the code does, so it only lists what the code shows. Where GEL could not read a fact, the page says so.
 
@@ -24,7 +24,6 @@ The code calls or loads these hosts:
 
 - flisk.sh (a script: flisk.sh/a.js)
 - flisk.si (a script: flisk.si/assets/bar.js)
-- fonts.googleapis.com
 
 ## Signing in
 

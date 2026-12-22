@@ -63,16 +63,12 @@ describe('host.flisk.si', () => {
     const head = html.slice(html.indexOf('<head>'), html.indexOf('</head>'));
     expect(head).toContain('<script defer data-domain="host.flisk.si" src="https://flisk.sh/a.js"></script>');
   });
-  test('the home page preconnects to Google Fonts before loading the stylesheet', async () => {
+  test('the home page makes no request to Google Fonts and loads its own font stylesheet', async () => {
     const html = await (await get('/')).text();
     const head = html.slice(html.indexOf('<head>'), html.indexOf('</head>'));
-    const google = '<link rel="preconnect" href="https://fonts.googleapis.com">';
-    const gstatic = '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>';
-    const stylesheet = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?';
-    expect(head).toContain(google);
-    expect(head).toContain(gstatic);
-    expect(head.indexOf(google)).toBeLessThan(head.indexOf(stylesheet));
-    expect(head.indexOf(gstatic)).toBeLessThan(head.indexOf(stylesheet));
+    expect(html).not.toContain('fonts.googleapis.com');
+    expect(html).not.toContain('fonts.gstatic.com');
+    expect(head).toMatch(/<link rel="stylesheet" href="\/fonts\/fonts-[0-9a-f]+\.css">/);
   });
   test('no script in the page except the shared Flisk bar, Flisk Analytics and the language pill inline script', async () => {
     const html = await (await get('/')).text();
