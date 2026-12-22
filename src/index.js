@@ -4,8 +4,8 @@ import { ranked, RATED } from './rating.js';
 import { esc, hostsPage, ratingPage } from './page.js';
 import { cabinetPage, docsPage, messagePage } from './console.js';
 import { PROVIDERS, hostRef, parseRef } from './providers/index.js';
-import { bearer, githubAuthorizeUrl, githubLogin, newToken } from './auth.js';
-import { clearSession, makeSession, readSession, sameOrigin } from './session.js';
+import { bearer, newToken } from './auth.js';
+import { fliskSession } from './flisk-session.js';
 import { fillLater, noteLogin, ownsName, recordSignIn } from './people.js';
 import { vaultReady } from './vault.js';
 import { getDefaultProvider, setDefaultProvider, connectProvider, createKey, disconnectProvider, getHost, listConnections, listHosts, listKeys, loginForKey, markHostRemoved, providerKey, recordHost, revokeKey } from './store.js';
@@ -17,6 +17,8 @@ const TOUCH_ICON_PNG = Uint8Array.from(atob(TOUCH_PNG_BASE64), (c) => c.charCode
 
 // Sign-in by someone whose GitHub name another account had when host's rows were made (src/people.js).
 const OTHER_ACCOUNT = ['This name has data from another account', 'Host already holds data under your GitHub name for a different GitHub account, so it cannot sign you in. Write to us privately: github.com/flisk-sh/host/security/advisories/new'];
+
+const auth = fliskSession({ slug: 'host', days: 7 });
 
 function safeDecode(value) {
   try { return decodeURIComponent(value); } catch { return null; }
@@ -123,6 +125,7 @@ async function route(request, env = {}, opts = {}) {
   const url = new URL(request.url);
   const path = url.pathname;
   const origin = env.PUBLIC_ORIGIN || url.origin;
+  const site = { ...env, PUBLIC_ORIGIN: origin };
 
   // ---- public
   if (request.method === 'GET' && path === '/') return html(hostsPage(origin), 200, { 'cache-control': 'public, max-age=300' });
@@ -144,42 +147,30 @@ async function route(request, env = {}, opts = {}) {
   if (request.method === 'GET' && path === '/auth/start') {
     if (!env.DB || !env.SESSION_SECRET) return html(messagePage('Sign-in is not set up', 'This copy of host has no key store or session secret yet.'), 503);
     const next = safeNext(url.searchParams.get('next'));
-    if (await readSession(env, request)) return redirect(next);
-    if (env.DEV_LOGIN) return redirect(next, { 'set-cookie': await makeSession(env, env.DEV_LOGIN) });
-    if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET) return html(messagePage('Sign-in is not set up', 'GitHub sign-in has not been connected yet.'), 503);
-    const state = crypto.randomUUID();
-    const headers = new Headers({ location: githubAuthorizeUrl({ ...env, PUBLIC_ORIGIN: origin }, state) });
-    headers.append('set-cookie', `host_state=${state}; Path=/auth; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
-    headers.append('set-cookie', `host_next=${encodeURIComponent(next)}; Path=/auth; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
-    return new Response(null, { status: 302, headers });
+    const switching = url.searchParams.get('switch') === '1';
+    if (!switching && (await auth.read(request, site))) return redirect(next);
+    if (env.DEV_LOGIN) return redirect(next, { 'set-cookie': await auth.cookie(site, { login: env.DEV_LOGIN, id: 1 }) });
+    if (!auth.ready(env)) return html(messagePage('Sign-in is not set up', 'This copy of host does not know the key of login.flisk.si yet.'), 503);
+    return auth.start(request, site, { next });
   }
-  if (request.method === 'GET' && path === '/auth/callback') {
-    const state = url.searchParams.get('state') || '';
-    const cookie = /(?:^|;\s*)host_state=([^;]+)/.exec(request.headers.get('cookie') || '')?.[1] || '';
-    const code = url.searchParams.get('code') || '';
-    if (!env.DB || !env.SESSION_SECRET || !code || !state || state !== cookie) return html(messagePage('Sign-in failed', 'The sign-in link expired. Start again.'), 400);
-    const who = await githubLogin(env, code, fetchImpl);
-    if (!who) return html(messagePage('Sign-in failed', "GitHub didn't confirm the sign-in. Start again."), 400);
-    const nextCookie = /(?:^|;\s*)host_next=([^;]+)/.exec(request.headers.get('cookie') || '')?.[1];
-    const headers = new Headers({ location: safeNext(nextCookie ? (safeDecode(nextCookie) ?? '') : '') });
-    if (!(await recordSignIn(env, who))) return html(messagePage(...OTHER_ACCOUNT), 403);
-    headers.append('set-cookie', await makeSession(env, who.login, Date.now(), who.id));
-    headers.append('set-cookie', 'host_state=; Path=/auth; Max-Age=0');
-    headers.append('set-cookie', 'host_next=; Path=/auth; Max-Age=0');
-    return new Response(null, { status: 303, headers });
+  if (request.method === 'GET' && path === '/auth/done') {
+    const { user, next } = await auth.done(request, site);
+    if (!env.DB || !user) return html(messagePage('Sign-in failed', 'The sign-in link expired. Start again.'), 400, { 'set-cookie': auth.clearState(site) });
+    if (!(await recordSignIn(env, user))) return html(messagePage(...OTHER_ACCOUNT), 403, { 'set-cookie': auth.clearState(site) });
+    return auth.finish(site, user, safeNext(next));
   }
   if (request.method === 'POST' && path === '/auth/signout') {
-    if (!sameOrigin(request, origin)) return html(messagePage('Not allowed', 'This form only works from host itself.'), 403);
-    return redirect('/', { 'set-cookie': clearSession() });
+    if (!auth.fromOurPages(request, site)) return html(messagePage('Not allowed', 'This form only works from host itself.'), 403);
+    return redirect('/', { 'set-cookie': auth.signOut(site) });
   }
 
   // ---- cabinet
   if (path === '/console' || path.startsWith('/console/')) {
     if (!env.DB) return html(messagePage('Sign-in is not set up', 'This copy of host has no key store yet.'), 503);
-    const session = await readSession(env, request);
+    const session = await auth.read(request, site);
     if (!session) return request.method === 'GET' ? redirect(`/auth/start?next=${encodeURIComponent(path + url.search)}`) : html(messagePage('Signed out', 'Sign in again.'), 401);
     const { login } = session;
-    if (!(await ownsName(env, login, session.id))) return html(messagePage(...OTHER_ACCOUNT), 403, { 'set-cookie': clearSession() });
+    if (!(await ownsName(env, login, session.id))) return html(messagePage(...OTHER_ACCOUNT), 403, { 'set-cookie': auth.signOut(site) });
     await noteLogin(env, login);
     const canConnect = vaultReady(env);
     const page = async (section, extra = {}) =>
@@ -191,7 +182,7 @@ async function route(request, env = {}, opts = {}) {
     // Same for the result page of Stop, which sits at /console/hosts/<id>/stop.
     if (request.method === 'GET' && /^\/console\/hosts\/[^/]+\/stop$/.test(path)) return redirect('/console?section=hosts');
     if (request.method === 'POST') {
-      if (!sameOrigin(request, origin)) return html(messagePage('Not allowed', 'This form only works from host itself.'), 403);
+      if (!auth.fromOurPages(request, site)) return html(messagePage('Not allowed', 'This form only works from host itself.'), 403);
       const form = await request.formData().catch(() => null);
       if (path === '/console/keys') {
         const made = await createKey(env, login, form?.get('name'));
@@ -273,8 +264,8 @@ async function route(request, env = {}, opts = {}) {
 const LOGIN_HOOK = '<span data-flisk-login hidden></span>';
 export async function handle(request, env = {}, opts = {}) {
   const res = await route(request, env, opts);
-  if (request.method !== 'GET' || !/_sess=/.test(request.headers.get('cookie') || '') || !(res.headers.get('content-type') || '').startsWith('text/html')) return res;
-  const login = (await readSession(env, request))?.login;
+  if (request.method !== 'GET' || !/flisk_host=/.test(request.headers.get('cookie') || '') || !(res.headers.get('content-type') || '').startsWith('text/html')) return res;
+  const login = (await auth.read(request, { ...env, PUBLIC_ORIGIN: env.PUBLIC_ORIGIN || new URL(request.url).origin }))?.login;
   if (!login) return res;
   const body = await res.text();
   if (!body.includes(LOGIN_HOOK)) return new Response(body, res);

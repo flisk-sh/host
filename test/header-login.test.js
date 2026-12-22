@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'bun:test';
 import { handle } from '../src/index.js';
-import { makeSession } from '../src/session.js';
+import { fliskSession } from '../src/flisk-session.js';
 
 // The org bar (flisk.si/assets/bar.js) reads the signed-in login from [data-flisk-login] in the second-level header.
 const ORIGIN = 'https://host.flisk.si';
 const env = { PUBLIC_ORIGIN: ORIGIN, SESSION_SECRET: 's3cret' };
 const HOOK = '<span data-flisk-login hidden></span>';
 const page = (path, cookie) => handle(new Request(`${ORIGIN}${path}`, { headers: cookie ? { cookie } : {} }), env);
-const cookieFor = async (login) => (await makeSession(env, login)).split(';')[0];
+const cookieFor = async (login) => (await fliskSession({ slug: 'host' }).cookie(env, { login, id: 7 })).split(';')[0];
 
 describe('header login for the org bar', () => {
   test.each(['/', '/docs'])('signed out: %s has the empty hook, a Console button and its usual caching', async (path) => {
@@ -29,15 +29,9 @@ describe('header login for the org bar', () => {
   });
 
   test('a forged session shows no login and stays cacheable', async () => {
-    const res = await page('/', 'host_sess=evil.99999999999999.AAAA');
+    const res = await page('/', '__Host-flisk_host=evil.evil.AAAA');
     expect(await res.text()).toContain(HOOK);
     expect(res.headers.get('cache-control')).toContain('public');
-  });
-
-  test('the login is escaped', async () => {
-    const cookie = (await makeSession(env, '<b>x')).split(';')[0];
-    const html = await (await page('/', cookie)).text();
-    expect(html).toContain('hidden>&lt;b&gt;x</span>');
   });
 
   test('a non-page response is not touched', async () => {

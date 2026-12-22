@@ -41,11 +41,11 @@ Merging to `main` deploys host.flisk.si by itself: [`deploy.yml`](.github/workfl
 bunx wrangler@4 deploy
 ```
 
-Production deployment requires a D1 database named `host` (apply [`schema.sql`](schema.sql)), a GitHub OAuth app with callback `https://host.flisk.si/auth/callback`, and these secrets/variables:
+Production deployment requires a D1 database named `host` (apply [`schema.sql`](schema.sql)), and these secrets/variables. People sign in through [login.flisk.si](https://github.com/flisk-sh/login); host has no sign-in of its own.
 
-- `GITHUB_CLIENT_ID`
-- `GITHUB_CLIENT_SECRET`
 - `SESSION_SECRET`
+- `LOGIN_PUBLIC_KEY`: in `wrangler.toml`, the public key from `https://login.flisk.si/key`
+- `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` (optional): a higher limit when host asks GitHub which account has an old login
 - `PROVIDER_KEYS_SECRET` (32+ characters)
 - `PUBLIC_ORIGIN=https://host.flisk.si`
 

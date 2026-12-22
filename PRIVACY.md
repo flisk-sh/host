@@ -12,9 +12,8 @@ Not found in the code.
 
 The app sets these cookies:
 
-- `host_next`: kept for 600 seconds
-- `host_sess`: kept for 7 days
-- `host_state`: kept for 600 seconds
+- `__Host-flisk_host`: who is signed in, kept for 7 days
+- `__Host-flisk_host_state`: a sign-in that has started, kept for 600 seconds
 
 ## Other services
 
@@ -26,7 +25,7 @@ The code calls or loads these hosts:
 
 ## Signing in
 
-Sign-in goes through github.com (GitHub).
+Sign-in goes through login.flisk.si, which uses github.com (GitHub).
 
 ## What is public
 

@@ -14,3 +14,5 @@ migrations_table = "host_migrations"
 
 [vars]
 PUBLIC_ORIGIN = "https://host.flisk.si"
+# The public half of login.flisk.si's signing key (https://login.flisk.si/key). Not a secret.
+LOGIN_PUBLIC_KEY = "g_3cGlqaMDf4mM4Bgfv8EO6js7yW_bcSW7cOUpSwLc0"
