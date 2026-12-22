@@ -40,3 +40,11 @@ CREATE TABLE IF NOT EXISTS host_prefs (
   default_provider TEXT NOT NULL,
   updated TEXT NOT NULL
 );
+
+-- Which GitHub account a login name belongs to (connectors ADR 0136): a name can pass to someone else, the numeric id cannot.
+CREATE TABLE IF NOT EXISTS host_people (
+  login TEXT PRIMARY KEY,
+  github_id INTEGER,            -- NULL: not known (not asked yet, no such account, or the name was reused)
+  checked TEXT                  -- when GitHub was asked; NULL = still to fill
+);
+CREATE INDEX IF NOT EXISTS host_people_to_fill ON host_people (login) WHERE github_id IS NULL AND checked IS NULL;

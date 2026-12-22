@@ -6,6 +6,7 @@ import { cabinetPage, docsPage, messagePage } from './console.js';
 import { PROVIDERS, hostRef, parseRef } from './providers/index.js';
 import { bearer, githubAuthorizeUrl, githubLogin, newToken } from './auth.js';
 import { clearSession, makeSession, readSession, sameOrigin } from './session.js';
+import { fillLater, noteLogin, ownsName, recordSignIn } from './people.js';
 import { vaultReady } from './vault.js';
 import { getDefaultProvider, setDefaultProvider, connectProvider, createKey, disconnectProvider, getHost, listConnections, listHosts, listKeys, loginForKey, markHostRemoved, providerKey, recordHost, revokeKey } from './store.js';
 import { overMinuteLimit } from './limit.js';
@@ -13,6 +14,9 @@ import { withSecurityHeaders } from './security-headers.js';
 import { ICON_SVG, TOUCH_PNG_BASE64 } from './icon.js';
 
 const TOUCH_ICON_PNG = Uint8Array.from(atob(TOUCH_PNG_BASE64), (c) => c.charCodeAt(0));
+
+// Sign-in by someone whose GitHub name another account had when host's rows were made (src/people.js).
+const OTHER_ACCOUNT = ['This name has data from another account', 'Host already holds data under your GitHub name for a different GitHub account, so it cannot sign you in. Write to us privately: github.com/flisk-sh/host/security/advisories/new'];
 
 function safeDecode(value) {
   try { return decodeURIComponent(value); } catch { return null; }
@@ -154,11 +158,12 @@ async function route(request, env = {}, opts = {}) {
     const cookie = /(?:^|;\s*)host_state=([^;]+)/.exec(request.headers.get('cookie') || '')?.[1] || '';
     const code = url.searchParams.get('code') || '';
     if (!env.DB || !env.SESSION_SECRET || !code || !state || state !== cookie) return html(messagePage('Sign-in failed', 'The sign-in link expired. Start again.'), 400);
-    const login = await githubLogin(env, code, fetchImpl);
-    if (!login) return html(messagePage('Sign-in failed', "GitHub didn't confirm the sign-in. Start again."), 400);
+    const who = await githubLogin(env, code, fetchImpl);
+    if (!who) return html(messagePage('Sign-in failed', "GitHub didn't confirm the sign-in. Start again."), 400);
     const nextCookie = /(?:^|;\s*)host_next=([^;]+)/.exec(request.headers.get('cookie') || '')?.[1];
     const headers = new Headers({ location: safeNext(nextCookie ? (safeDecode(nextCookie) ?? '') : '') });
-    headers.append('set-cookie', await makeSession(env, login));
+    if (!(await recordSignIn(env, who))) return html(messagePage(...OTHER_ACCOUNT), 403);
+    headers.append('set-cookie', await makeSession(env, who.login, Date.now(), who.id));
     headers.append('set-cookie', 'host_state=; Path=/auth; Max-Age=0');
     headers.append('set-cookie', 'host_next=; Path=/auth; Max-Age=0');
     return new Response(null, { status: 303, headers });
@@ -174,6 +179,8 @@ async function route(request, env = {}, opts = {}) {
     const session = await readSession(env, request);
     if (!session) return request.method === 'GET' ? redirect(`/auth/start?next=${encodeURIComponent(path + url.search)}`) : html(messagePage('Signed out', 'Sign in again.'), 401);
     const { login } = session;
+    if (!(await ownsName(env, login, session.id))) return html(messagePage(...OTHER_ACCOUNT), 403, { 'set-cookie': clearSession() });
+    await noteLogin(env, login);
     const canConnect = vaultReady(env);
     const page = async (section, extra = {}) =>
       html(cabinetPage({ origin, login, section, canConnect, hosts: await listHosts(env, login), defaultProvider: await getDefaultProvider(env, login), keys: await listKeys(env, login), connections: await listConnections(env, login), ...extra }), 200, { 'cache-control': 'no-store' });
@@ -285,4 +292,9 @@ export function httpsRedirect(request) {
   return new Response(null, { status: 301, headers: { location: url.toString() } });
 }
 
-export default { fetch: async (request, env) => withSecurityHeaders(httpsRedirect(request) || await handle(request, env)) };
+export default {
+  fetch: async (request, env, ectx) => {
+    fillLater(env, ectx?.waitUntil ? (p) => ectx.waitUntil(p) : null);
+    return withSecurityHeaders(httpsRedirect(request) || await handle(request, env));
+  },
+};

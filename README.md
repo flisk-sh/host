@@ -4,6 +4,8 @@ host.flisk.si is a short list of free places to run a fleetd pod host (for fleet
 
 The public catalog lives in [`src/hosts.js`](src/hosts.js). The project is a Cloudflare Worker with a D1 database.
 
+Host keeps one row a login with its GitHub id (`host_people`, `src/people.js`): a login name can pass to another person, the id cannot. It is set at sign-in, filled for older rows from `api.github.com/users/<login>`, and left empty where the account is newer than the rows.
+
 ## Run locally
 
 Install [Bun](https://bun.sh/) first, then start the local demo environment:

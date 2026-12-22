@@ -29,6 +29,7 @@ export async function githubLogin(env, code, fetchImpl = fetch) {
   const token = (await tokenRes.json().catch(() => ({}))).access_token;
   if (!token) return null;
   const userRes = await fetchImpl('https://api.github.com/user', { headers: { authorization: `Bearer ${token}`, 'user-agent': 'host', accept: 'application/vnd.github+json' } });
-  const login = (await userRes.json().catch(() => ({}))).login;
-  return typeof login === 'string' && login ? login : null;
+  const user = await userRes.json().catch(() => ({}));
+  const { login, id } = user;
+  return typeof login === 'string' && login && Number.isInteger(id) ? { login, id, createdAt: user.created_at } : null;
 }
