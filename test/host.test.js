@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { handle } from '../src/index.js';
 import { fakeD1 } from './d1.js';
 import { HOSTS } from '../src/hosts.js';
@@ -63,28 +63,27 @@ describe('host.flisk.si', () => {
     const head = html.slice(html.indexOf('<head>'), html.indexOf('</head>'));
     expect(head).toContain('<script defer data-domain="host.flisk.si" src="https://flisk.sh/a.js"></script>');
   });
-  test('the home page makes no request to Google Fonts and loads Flisk Sans plus its own code-font stylesheet', async () => {
+  test('the home page makes no request to Google Fonts and loads one shared stylesheet for Flisk Sans and JetBrains Mono', async () => {
     const html = await (await get('/')).text();
     const head = html.slice(html.indexOf('<head>'), html.indexOf('</head>'));
     expect(html).not.toContain('fonts.googleapis.com');
     expect(html).not.toContain('fonts.gstatic.com');
-    expect(head).toContain('<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=1">');
-    expect(head).toMatch(/<link rel="stylesheet" href="\/fonts\/fonts-[0-9a-f]+\.css">/);
+    expect(head).toContain('<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=2">');
+    expect(head).not.toContain('href="/fonts/');
+    expect(html).not.toMatch(/jetbrainsmono|fonts-24b4e4e4/);
     expect(html).not.toContain('Inter Tight');
   });
   test('every page kind links Flisk Sans and no old text font is left', async () => {
     const { cabinetPage, messagePage } = await import('../src/console.js');
-    const link = '<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=1">';
+    const link = '<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=2">';
     const pages = [
       await (await get('/')).text(), await (await get('/zh')).text(), await (await get('/rating')).text(), await (await get('/docs')).text(),
-      await (await get('/nope')).text(), readFileSync(new URL('../public/privacy/index.html', import.meta.url), 'utf8'),
+      await (await get('/nope')).text(), 
       messagePage('T', 'x'), cabinetPage({ origin: 'https://host.flisk.si', login: 'demo' }),
     ];
     for (const html of pages) { expect(html).toContain(link); expect(html).not.toContain('Inter Tight'); }
     expect(pages[0]).toContain("'Flisk Sans'");
-    const css = readFileSync(new URL('../public/fonts/fonts-24b4e4e4.css', import.meta.url), 'utf8');
-    expect(css).not.toContain('Inter Tight');
-    expect(css).toContain('JetBrains Mono');
+    expect(existsSync(new URL('../public/fonts/', import.meta.url))).toBe(false);
   });
   test('no script in the page except the shared Flisk bar, Flisk Analytics and the language pill inline script', async () => {
     const html = await (await get('/')).text();

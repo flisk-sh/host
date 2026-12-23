@@ -122,9 +122,10 @@ export const topbar = ({ name, nav, cta, sw = [], current = '', lang = 'en', pat
 
 export const SWITCH = (on) => [['https://fleet.flisk.si', 'fleet', on === 'fleet'], ['https://fleet.flisk.si/podlytics', 'podlytics'], ['/', 'host', on === 'host']];
 export const SITE_NAV = [['/rating', 'Rating'], ['/#setup', 'Set up'], ['/docs', 'API'], ['https://inference.flisk.si', 'Inference'], ['https://github.com/flisk-sh/fleet/tree/main/fleetd', 'fleetd']];
-// Flisk Sans (https://flisk.si/assets/fonts/flisk-sans.css) is the typeface; its files load from raw.githubusercontent.com. /fonts/ only holds the code font.
-export const FLISK_SANS = '<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=1">';
-export const FONTS = `${FLISK_SANS}<link rel="stylesheet" href="/fonts/fonts-24b4e4e4.css">`;
+// One stylesheet (https://flisk.si/assets/fonts/flisk-sans.css) declares Flisk Sans and JetBrains Mono; the files load from raw.githubusercontent.com.
+// ?v=2 is the copy that has the code font; a browser may still hold the ?v=1 copy without it.
+export const FLISK_SANS = '<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=2">';
+export const FONTS = FLISK_SANS;
 export const FONT_PRECONNECT = '';
 const HOST_IMAGE = 'https://raw.githubusercontent.com/flisk-sh/flisk-emoji/main/apps/png/host-512.png';
 const THEME_COLOR_META = '<meta name="theme-color" content="#f7f5e4"><meta name="theme-color" content="#f7f5e4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)">';
