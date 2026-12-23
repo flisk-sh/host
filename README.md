@@ -35,13 +35,15 @@ bun -e 'import { handle } from "./src/index.js"; const html = await (await handl
 
 ## Deploy
 
-Merging to `main` deploys host.flisk.si by itself: [`deploy.yml`](.github/workflows/deploy.yml) runs the tests, applies `schema.sql` and `migrations/`, deploys and checks the live site. To deploy your own copy with Wrangler:
+Merging to `main` deploys host.flisk.si by itself: [`deploy.yml`](.github/workflows/deploy.yml) runs the tests, applies `schema.sql` and `migrations/`, deploys and checks the live site. To deploy your own copy, create a D1 database (the committed `wrangler.toml` expects `flisk-inference`; update `database_name` and `database_id` in `wrangler.toml` for your own Cloudflare account), apply [`schema.sql`](schema.sql), and deploy the Worker with Wrangler:
 
 ```bash
+bunx wrangler@4 d1 create flisk-inference
+bunx wrangler@4 d1 execute flisk-inference --remote --file=schema.sql
 bunx wrangler@4 deploy
 ```
 
-Production deployment requires a D1 database named `host` (apply [`schema.sql`](schema.sql)), and these secrets/variables. People sign in through [login.flisk.si](https://github.com/flisk-sh/login); host has no sign-in of its own.
+Production deployment requires a D1 database named `flisk-inference` (apply [`schema.sql`](schema.sql)), and these secrets/variables. People sign in through [login.flisk.si](https://github.com/flisk-sh/login); host has no sign-in of its own.
 
 - `SESSION_SECRET`
 - `LOGIN_PUBLIC_KEY`: in `wrangler.toml`, the public key from `https://login.flisk.si/key`
