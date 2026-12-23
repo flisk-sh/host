@@ -7,8 +7,8 @@ import zh from './copy/zh.json' with { type: 'json' };
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 export const CSS = `
-:root{--paper:#f7f5e4;--card:#fffef6;--ink:#171715;--dim:#6b6a5f;--green:#16a34a;--red:#b42318;--pill-line:rgba(23,23,21,.2);--pill-bg:rgba(23,23,21,.04);--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--sans:'Inter Tight',system-ui,sans-serif;--head:var(--sans);--line:rgba(23,23,21,.14)}
-@media (prefers-color-scheme:dark){:root{--paper:#121210;--card:#1a1a17;--ink:#f1efe0;--dim:#a09f92;--green:#4ade80;--red:#f97066;--pill-line:rgba(255,255,255,.2);--pill-bg:rgba(255,255,255,.05);--line:rgba(241,239,224,.16)}}
+:root{--paper:#f7f5e4;--card:#fffef6;--ink:#171715;--dim:#5a594f;--green:#16a34a;--red:#b42318;--pill-line:rgba(23,23,21,.2);--pill-bg:rgba(23,23,21,.04);--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--sans:'Flisk Sans',system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;--head:var(--sans);--line:rgba(23,23,21,.14)}
+@media (prefers-color-scheme:dark){:root{--paper:#121210;--card:#1a1a17;--ink:#f1efe0;--dim:#b4b3a6;--green:#4ade80;--red:#f97066;--pill-line:rgba(255,255,255,.2);--pill-bg:rgba(255,255,255,.05);--line:rgba(241,239,224,.16)}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans)}
 a{color:inherit}.m{font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;font-size:12px}
@@ -44,7 +44,7 @@ a{color:inherit}.m{font-family:var(--mono);text-transform:uppercase;letter-spaci
 @media (max-width:600px){.top{height:auto;flex-wrap:wrap;padding:0 8px;row-gap:0}.top .brand{height:54px;padding:0 8px}.top nav{order:4;flex:none;width:100%;margin:0;padding:0 8px;gap:18px;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none}.top nav a{padding:12px 0;white-space:nowrap}.top .lang{margin:0 4px 0 auto}.top .cta{padding:8px 13px}.top .swp{order:3;width:100%;border-top:1px solid var(--line);padding:8px 4px}.swp span{display:flex;width:100%}.swp a{flex:1;justify-content:center;padding:7px 4px}}
 /* Between 601px and 980px the product switcher moves to its own full-width row, so the bar holds the nav, the language pill and the CTA. */
 @media (max-width:980px) and (min-width:601px){.top{height:auto;flex-wrap:wrap}.top .brand{height:56px}.top .swp{order:3;width:100%;border-top:1px solid var(--line);padding:8px 0}.swp span{display:flex;width:100%}.swp a{flex:1;justify-content:center;padding:7px 4px}.top nav{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding:0 12px}}
-h1{font:600 clamp(36px,4.4vw,56px)/1.06 var(--head);letter-spacing:-.038em;margin:48px 0 16px;text-wrap:balance}h2{font:600 clamp(24px,2.6vw,32px)/1.15 var(--head);letter-spacing:-.025em;margin:72px 0 20px}
+h1{font:450 clamp(36px,4.4vw,56px)/1.06 var(--head);letter-spacing:-.016em;margin:48px 0 16px;text-wrap:balance}h2{font:450 clamp(24px,2.6vw,32px)/1.15 var(--head);letter-spacing:-.016em;margin:72px 0 20px}
 .lede{max-width:640px;color:var(--dim);font-size:18px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding:72px 0 64px}
 .hero h1{margin:0 0 20px}.hero .lede{max-width:40ch;margin:0 0 28px}
@@ -61,7 +61,7 @@ h1{font:600 clamp(36px,4.4vw,56px)/1.06 var(--head);letter-spacing:-.038em;margi
 .links{display:flex;flex-wrap:wrap;gap:6px 22px;margin:48px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:15px}.links a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .hosts{display:grid;gap:0;border-top:1px solid var(--line)}
 .h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:6px 32px;padding:24px 0;border-bottom:1px solid var(--line);scroll-margin-top:12px}
-.h header{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.h h3{margin:0;font-size:18px;font-weight:600}
+.h header{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.h h3{margin:0;font-size:18px;font-weight:450;letter-spacing:-.016em}
 .tag{display:inline-block;font:500 11px/1 var(--mono);text-transform:uppercase;padding:5px 9px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}.tag.use{background:var(--green);color:#04130a;border-color:var(--green)}
 .h p{margin:0 0 8px}.h .c{color:var(--dim);margin:0}.h .sz{font-family:var(--mono);font-size:12px;color:var(--dim)}
 pre{background:#0a0a0e;color:#e8e8e0;padding:16px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 var(--mono)}
@@ -122,7 +122,9 @@ export const topbar = ({ name, nav, cta, sw = [], current = '', lang = 'en', pat
 
 export const SWITCH = (on) => [['https://fleet.flisk.si', 'fleet', on === 'fleet'], ['https://fleet.flisk.si/podlytics', 'podlytics'], ['/', 'host', on === 'host']];
 export const SITE_NAV = [['/rating', 'Rating'], ['/#setup', 'Set up'], ['/docs', 'API'], ['https://inference.flisk.si', 'Inference'], ['https://github.com/flisk-sh/fleet/tree/main/fleetd', 'fleetd']];
-export const FONTS = '<link rel="stylesheet" href="/fonts/fonts-24b4e4e4.css">';
+// Flisk Sans (https://flisk.si/assets/fonts/flisk-sans.css) is the typeface; its files load from raw.githubusercontent.com. /fonts/ only holds the code font.
+export const FLISK_SANS = '<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=1">';
+export const FONTS = `${FLISK_SANS}<link rel="stylesheet" href="/fonts/fonts-24b4e4e4.css">`;
 export const FONT_PRECONNECT = '';
 const HOST_IMAGE = 'https://raw.githubusercontent.com/flisk-sh/flisk-emoji/main/apps/png/host-512.png';
 const THEME_COLOR_META = '<meta name="theme-color" content="#f7f5e4"><meta name="theme-color" content="#f7f5e4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)">';
@@ -215,7 +217,7 @@ export function hostsPage(origin = 'https://host.flisk.si', lang = 'en') {
   return `<!doctype html><html lang="${c.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 ${headMetadata({ title: c.title, description: c.description, canonical: new URL(c.path, origin).href, alternates: hreflangLinks(origin) })}
 <link rel="icon" href="${FAVICON_PATH}"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-${FONT_PRECONNECT}<link rel="stylesheet" href="/fonts/fonts-24b4e4e4.css">
+${FONT_PRECONNECT}${FONTS}
 <style>${CSS}</style><script defer data-domain="host.flisk.si" src="https://flisk.sh/a.js"></script><script src="https://flisk.si/assets/bar.js" data-product="Host" data-icon="host" data-accent="#16a34a" data-free-key data-key-url="/console?section=keys" data-text="Free places to run your own agent pods." defer></script></head><body><div class="frame">
 ${topbar({ name: 'Host', sw: SWITCH('host'), nav, cta: ['/console', c.cta], lang: isZh ? 'zh' : 'en', path: c.path })}<main class="pad">
 <section class="hero"><div>

@@ -16,7 +16,7 @@ const CSS = `
 .cab aside a{display:block;padding:10px 20px;text-decoration:none;font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em}
 .cab aside a:hover{background:var(--card)}.cab aside a.on{background:var(--ink);color:var(--paper)}
 .cab aside form{margin-top:auto;padding:16px 20px 0}.who{font:12px var(--mono);color:var(--dim);margin-bottom:8px;display:block}
-.cab main{padding:24px 28px 56px;min-width:0}.cab h1{margin:0 0 6px;font:600 34px/1.05 var(--head)}.cab h2{font-size:20px;margin:30px 0 10px}
+.cab main{padding:24px 28px 56px;min-width:0}.cab h1{margin:0 0 6px;font:450 34px/1.05 var(--head);letter-spacing:-.016em}.cab h2{font-size:20px;margin:30px 0 10px}
 .note{color:var(--dim);font-size:13px}.msg{padding:10px 14px;border:1px solid var(--green);margin:14px 0;background:var(--card)}.msg.err{border-color:var(--red);color:var(--red)}
 .btn{font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:11px 16px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
 .btn.g{background:var(--green);border-color:var(--green);color:#04130a}.btn.o{background:transparent;color:var(--ink)}
@@ -125,4 +125,4 @@ export function cabinetPage({ origin, login, section = 'overview', hosts = [], k
 
 // The same docs at /docs for signed-out visitors: the nav's API link must not send them to GitHub sign-in.
 export const docsPage = (origin) => shell({ path: '/docs', title: 'Host API docs', description: 'Start, list and stop pod hosts with one API call.', body: `<main class="pad">${docsSection(origin)}<p class="note">Make a key on <a href="/console?section=keys">API keys</a> (GitHub sign-in).</p></main>` });
-export const messagePage = (title, text) => shell({ title, noindex: true, body: `<main class="pad"><h1 style="font:600 34px var(--head);margin:40px 0 10px">${esc(title)}</h1><p>${esc(text)}</p><p><a href="/">Back to host</a></p></main>` });
+export const messagePage = (title, text) => shell({ title, noindex: true, body: `<main class="pad"><h1 style="font:450 34px var(--head);letter-spacing:-.016em;margin:40px 0 10px">${esc(title)}</h1><p>${esc(text)}</p><p><a href="/">Back to host</a></p></main>` });
