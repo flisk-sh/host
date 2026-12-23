@@ -32,6 +32,8 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/check-gitignore.mjs
+      - name: The shared service-token file is the one in flisk-sh/connectors
+        run: node scripts/sync-service-jwt.mjs --check
 
   build-test:
     if: github.event_name != 'schedule'

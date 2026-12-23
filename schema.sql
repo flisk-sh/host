@@ -48,3 +48,9 @@ CREATE TABLE IF NOT EXISTS host_people (
   checked TEXT                  -- when GitHub was asked; NULL = still to fill
 );
 CREATE INDEX IF NOT EXISTS host_people_to_fill ON host_people (login) WHERE github_id IS NULL AND checked IS NULL;
+
+-- Things that work once and then expire: used service tokens of account, and the people deleted in the last hour (src/person.js).
+CREATE TABLE IF NOT EXISTS host_once (
+  state TEXT PRIMARY KEY,
+  expires INTEGER NOT NULL      -- unix seconds
+);

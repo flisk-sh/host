@@ -59,14 +59,35 @@ export async function recordSignIn(env, { login, id, createdAt }) {
   return ownsName(env, login, id);
 }
 
-// One small batch of logins still without an id. Safe to run again and again.
-export async function fillPeople(env, fetchImpl = fetch) {
-  const { results } = await env.DB.prepare('SELECT login FROM host_people WHERE github_id IS NULL AND checked IS NULL LIMIT ?').bind(BATCH).all();
+// The logins whose rows are this GitHub account's, for a download or a deletion (connectors ADR 0136). The token's own login may
+// not have its id yet: GitHub is asked then, and when it gives no answer this throws, so nothing is reported as done.
+export async function loginsOf(env, { login, githubId }, fetchImpl = fetch) {
+  const row = await env.DB.prepare('SELECT checked FROM host_people WHERE login = ? AND github_id IS NULL').bind(login).first();
+  if (row && !row.checked) {
+    const res = await askGitHub(env, login, fetchImpl);
+    const user = res.ok ? await res.json().catch(() => null) : null;
+    if (!Number.isInteger(user?.id)) throw new Error(`GitHub answered ${res.status}`);
+    if (user.id === githubId) await settle(env, login, user.id, user.created_at);
+  }
+  const { results } = await env.DB.prepare('SELECT login FROM host_people WHERE github_id = ? ORDER BY login').bind(githubId).all();
+  return results.map((r) => r.login);
+}
+
+// Forgets that this isolate already made rows, after they were deleted.
+export const forgetNoted = (env, logins) => logins.forEach((login) => noted.get(env.DB)?.delete(login));
+
+function askGitHub(env, login, fetchImpl) {
   const headers = { 'user-agent': 'host', accept: 'application/vnd.github+json' };
   // The OAuth app's own id and secret raise GitHub's limit for public reads from 60 an hour a shared address to 5,000 an hour.
   if (env.GITHUB_CLIENT_ID && env.GITHUB_CLIENT_SECRET) headers.authorization = `Basic ${btoa(`${env.GITHUB_CLIENT_ID}:${env.GITHUB_CLIENT_SECRET}`)}`;
+  return fetchImpl(`https://api.github.com/users/${encodeURIComponent(login)}`, { headers });
+}
+
+// One small batch of logins still without an id. Safe to run again and again.
+export async function fillPeople(env, fetchImpl = fetch) {
+  const { results } = await env.DB.prepare('SELECT login FROM host_people WHERE github_id IS NULL AND checked IS NULL LIMIT ?').bind(BATCH).all();
   for (const { login } of results) {
-    const res = await fetchImpl(`https://api.github.com/users/${encodeURIComponent(login)}`, { headers });
+    const res = await askGitHub(env, login, fetchImpl);
     if (res.status === 404) {
       await env.DB.prepare('UPDATE host_people SET checked = ? WHERE login = ?').bind(new Date().toISOString(), login).run();
       continue;

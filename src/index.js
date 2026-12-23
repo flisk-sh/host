@@ -7,6 +7,7 @@ import { PROVIDERS, hostRef, parseRef } from './providers/index.js';
 import { bearer, newToken } from './auth.js';
 import { fliskSession } from './flisk-session.js';
 import { fillLater, noteLogin, ownsName, recordSignIn } from './people.js';
+import { personRoutes } from './person.js';
 import { vaultReady } from './vault.js';
 import { getDefaultProvider, setDefaultProvider, connectProvider, createKey, disconnectProvider, getHost, listConnections, listHosts, listKeys, loginForKey, markHostRemoved, providerKey, recordHost, revokeKey } from './store.js';
 import { overMinuteLimit } from './limit.js';
@@ -126,6 +127,10 @@ async function route(request, env = {}, opts = {}) {
   const path = url.pathname;
   const origin = env.PUBLIC_ORIGIN || url.origin;
   const site = { ...env, PUBLIC_ORIGIN: origin };
+
+  // ---- account.flisk.si: a person downloads or deletes their data (src/person.js)
+  const person = await personRoutes(request, env, { origin, fetchImpl, providers });
+  if (person) return person;
 
   // ---- public
   if (request.method === 'GET' && path === '/') return html(hostsPage(origin), 200, { 'cache-control': 'public, max-age=300' });
