@@ -1,6 +1,6 @@
 # Privacy
 
-<!-- gel:privacy facts=cbecc7b1 -->
+<!-- gel:privacy facts=42747968 -->
 
 This page says what this app stores and who it talks to. GEL wrote it from what the code does, so it only lists what the code shows. Where GEL could not read a fact, the page says so.
 
@@ -10,6 +10,7 @@ The database holds these tables and fields:
 
 - `host_hosts`: created, login, n, provider, ref, removed, sealed_token, url
 - `host_keys`: created, hash, hint, id, last_used, login, name
+- `host_once`: expires, state
 - `host_people`: checked, github_id, login
 - `host_prefs`: default_provider, login, updated
 - `host_provider_keys`: created, hint, login, provider, sealed
