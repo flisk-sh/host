@@ -73,7 +73,7 @@ const CONTENT_SIGNALS = `# As a condition of accessing this website, you agree t
 `;
 const HEADERS = { 'content-type': 'text/html; charset=utf-8' };
 const html = (body, status = 200, extra = {}) => new Response(body, { status, headers: { ...HEADERS, ...extra } });
-const NOT_FOUND_HTML = '<!doctype html>\n<meta charset="utf-8">\n<title>Page not found</title>\n<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=2">\n<style>body{font:400 16px/1.5 "Flisk Sans",system-ui,sans-serif}</style>\n<p>Nothing lives at this address. <a href="/">Go home</a>.</p>\n';
+const NOT_FOUND_HTML = '<!doctype html>\n<meta charset="utf-8">\n<title>Page not found</title><script src="https://flisk.si/assets/bar.js" defer></script><script src="https://flisk.si/assets/footer.js" defer></script>\n<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=2">\n<style>body{font:400 16px/1.5 "Flisk Sans",system-ui,sans-serif}</style>\n<p>Nothing lives at this address. <a href="/">Go home</a>.</p>\n';
 const notFound = () => html(NOT_FOUND_HTML, 404, { 'cache-control': 'public, max-age=300' });
 const json = (status, body) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
 const redirect = (to, extra = {}) => new Response(null, { status: 303, headers: { location: to, ...extra } });

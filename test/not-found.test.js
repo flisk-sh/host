@@ -11,5 +11,9 @@ describe('small not-found response', () => {
     expect(new TextEncoder().encode(body).length).toBeLessThan(1024);
     expect(body).toContain('Nothing lives at this address.');
     expect(body).toContain('href="/"');
+    // the shared Flisk header (flisk-sh/gel ADR 0030), once each, and a policy that lets it run
+    for (const src of ['https://flisk.si/assets/bar.js', 'https://flisk.si/assets/footer.js']) expect(body.split(src).length - 1).toBe(1);
+    const csp = res.headers.get('content-security-policy');
+    expect(/script-src ([^;]*)/.exec(csp)[1].split(' ')).toContain('https:');
   });
 });
