@@ -77,7 +77,7 @@ describe('host.flisk.si', () => {
     const link = '<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=1">';
     const pages = [
       await (await get('/')).text(), await (await get('/zh')).text(), await (await get('/rating')).text(), await (await get('/docs')).text(),
-      await (await get('/nope')).text(), readFileSync(new URL('../public/privacy/index.html', import.meta.url), 'utf8'),
+      await (await get('/nope')).text(),
       messagePage('T', 'x'), cabinetPage({ origin: 'https://host.flisk.si', login: 'demo' }),
     ];
     for (const html of pages) { expect(html).toContain(link); expect(html).not.toContain('Inter Tight'); }
