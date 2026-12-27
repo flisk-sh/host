@@ -10,11 +10,9 @@
  ],
  "cta": "Console",
  "home": "Host home",
- "h1": "Run your AI agent<br>for free.",
+ "h1": "Run your <span class=\"nw\">AI agent</span><br><span class=\"px\">for free.</span>",
  "lede": "Your free key starts your agent on a computer that stays on, from the free ones listed below.",
  "seeAll": "See the list",
- "shortTitle": "Free to start, no card",
- "shortNote": "Each one has a catch. Read it before you rely on it.",
  "factAll": "options checked",
  "factNoCard": "free to start with no card",
  "factChecked": "Last checked {checked}",
@@ -26,26 +24,136 @@
   "Fleet →",
   "Free AI models →"
  ],
- "where": "Where",
  "catchLabel": "Catch:",
- "noCard": " · no card",
- "card": " · card needed",
  "note1": "A \"pod\" is the small space one agent runs in. Want a hosted sandbox instead? See the {rating}. E2B above is one: fleet talks to its sandbox API directly, so connect an E2B key in fleet instead of running fleetd.",
  "ratingLink": "rating of sandboxes with no card and a link",
- "note2": "Checked {checked} from each vendor's public page and our own tries. An entry tagged Use was run for real; every other entry is from the vendor's pages only. Limits change: read the vendor's page before you rely on one. Pods on these hosts are not sandboxes: use them for your own agents, never for strangers' code.",
- "setup": "Set up fleetd on any Docker host in 4 steps",
+ "note2": "Checked {checked} from each vendor's public page and our own tries. Only an entry under \"We ran it\" proved itself in a real run; the others say so where we tried them, and the rest is from the vendor's pages. Limits change: read the vendor's page before you rely on one. Pods on these hosts are not sandboxes: use them for your own agents, never for strangers' code.",
+ "setup": "Set up fleetd <em>in 4 steps</em>",
  "steps": [
   "Get a host that runs Docker and has a public https address (pick one above). Keep its address.",
-  "Easiest: run the ready-made image <code>ghcr.io/flisk-sh/fleetd:latest</code> (port 7860). Or put <code>fleetd.mjs</code> from <a href=\"{repo}\">the fleet repo</a> and this <code>Dockerfile</code> in a folder and build it:<pre>{dockerfile}</pre>",
+  "Easiest: run the ready-made image <code>ghcr.io/flisk-sh/fleetd:latest</code> (port 7860). Or put <code>fleetd.mjs</code> from <a href=\"{repo}\">the fleet repo</a> and the <code>Dockerfile</code> below in a folder and build it.",
   "In the host's settings add a secret <code>FLEETD_TOKEN</code>: any random string of 16 or more characters.",
   "In fleet, connect the provider <b>Fleet pod</b> with <code>token@https://your-host-address</code>. Check it first: <code>curl https://your-host-address/health</code> answers <code>{\"ok\":true}</code>."
  ],
- "bench": "Time your own pods",
+ "bench": "Time <em>your own pods</em>",
  "benchNote": "Want to know if running many pods at once helps your agent? Fleet has a bench you can run with your own keys. Nothing is sent to us. It runs the same tasks one at a time, many at a time, and on warm pods, then prints the times and any failures.",
  "benchSteps": [
   "Get the fleet repo: <code>git clone https://github.com/flisk-sh/fleet</code>.",
   "No account needed to try it: <code>bun scripts/bench-local.mjs</code> runs it against a fleetd on your own computer.",
   "For your own host or cloud: <code>FLEET_KEY=fleet_... PROVIDER=fleetpod PROVIDER_KEY=token@https://your-host-address bun scripts/bench-fanout.mjs</code>."
  ],
- "benchEnd": "Many pods at once is faster when your tasks do not depend on each other. Read the failed column too: a fast run that fails is not a result."
+ "benchEnd": "Many pods at once is faster when your tasks do not depend on each other. Read the failed column too: a fast run that fails is not a result.",
+ "flow": {
+  "agent": "Your agent",
+  "agentCap": "any agent",
+  "need": "needs a computer",
+  "tile": "The Host mark, three servers in a rack"
+ },
+ "groups": {
+  "use": [
+   "We ran it",
+   "tried with a real account"
+  ],
+  "limited": [
+   "Free with a limit",
+   "sleeps, stops or runs out"
+  ],
+  "unchecked": [
+   "Not tried yet",
+   "read from the vendor's page"
+  ],
+  "card": [
+   "Needs a card",
+   "asks for one before you start"
+  ],
+  "paid": [
+   "Paid plan only",
+   "no free start"
+  ]
+ },
+ "where": "<span class=\"px\">{n}</span> places <em>and the catch</em>",
+ "noCard": "no card",
+ "card": "card needed",
+ "vendor": "Vendor's page",
+ "duo": {
+  "title": "Every free place<br><em>has a catch</em>",
+  "left": "What the page offers",
+  "right": "What to expect",
+  "sum": "With a catch",
+  "rows": [
+   [
+    "northflank",
+    "\"No card needed\"",
+    "a card, to create a service"
+   ],
+   [
+    "huggingface",
+    "Docker Spaces",
+    "greyed out, marked Paid"
+   ],
+   [
+    "e2b",
+    "free tier, no card",
+    "a $100 credit, once"
+   ],
+   [
+    "render",
+    "free web service",
+    "sleeps after 15 min idle"
+   ],
+   [
+    "vpsfree",
+    "no credit card",
+    "10 days, then renew by hand"
+   ]
+  ],
+  "open": "The whole list is open data.",
+  "openNote": "No key needed. Use it in your own agent."
+ },
+ "size": {
+  "title": "From 192 MB<br><em>to 24 GB</em>",
+  "aside": "Memory of the free machine,<br>as each vendor states it",
+  "note": "Blue bars have 1 GB or more. 512 MB is just under what fleetd likes, and 256 MB is too little for it. Each step up is four times more."
+ },
+ "setupNote": "Works on any host that runs Docker.",
+ "tabs": [
+  "Ready-made image",
+  "Dockerfile",
+  "Check it",
+  "Host API"
+ ],
+ "start": {
+  "title": "Or let Host <em>start it</em>",
+  "connectors": "{n} connectors",
+  "notRun": "not run yet",
+  "connNote": "Written from each provider's docs. None has started a host on a real account yet, so expect rough edges.",
+  "keys": "Your keys stay yours",
+  "keyRows": [
+   [
+    "Your hosting key",
+    "encrypted"
+   ],
+   [
+    "Your Host key",
+    "only a hash"
+   ],
+   [
+    "Hosting key on screen",
+    "last 4 characters"
+   ],
+   [
+    "Money through Flisk",
+    "none"
+   ]
+  ],
+  "keyNote": "You pay the provider directly, on your own account.",
+  "back": "What you get back",
+  "backNote": "Paste it into Fleet as the provider <b>Fleet pod</b>. Your agents then get their pods there.",
+  "limit": [
+   "API calls",
+   "{n} a minute"
+  ]
+ },
+ "end": "A free computer<br><em>for your agent.</em>",
+ "safe": "Pods on these hosts are not sandboxes. Use them for your own agents, never for strangers' code."
 }

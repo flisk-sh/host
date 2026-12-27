@@ -1,0 +1,6 @@
+/assets/*.woff2
+  Cache-Control: public, max-age=2592000
+/assets/three-r128.min.js
+  Cache-Control: public, max-age=2592000
+/assets/logos/*
+  Cache-Control: public, max-age=86400

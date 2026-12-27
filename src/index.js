@@ -1,7 +1,8 @@
 import { FAVICON_PATH } from './favicon.js';
 import { HOSTS, CHECKED } from './hosts.js';
 import { ranked, RATED } from './rating.js';
-import { esc, hostsPage, ratingPage } from './page.js';
+import { hostsPage } from './home.js';
+import { esc, ratingPage } from './page.js';
 import { cabinetPage, docsPage, messagePage } from './console.js';
 import { PROVIDERS, hostRef, parseRef } from './providers/index.js';
 import { bearer, newToken } from './auth.js';
