@@ -6,6 +6,7 @@ import { cabinetPage, docsPage, messagePage } from './console.js';
 import { PROVIDERS, hostRef, parseRef } from './providers/index.js';
 import { bearer, newToken } from './auth.js';
 import { fliskSession } from './flisk-session.js';
+import { forAccount, isOldTab } from './old-tab.js';
 import { fillLater, noteLogin, ownsName, recordSignIn } from './people.js';
 import { personRoutes } from './person.js';
 import { vaultReady } from './vault.js';
@@ -270,8 +271,15 @@ async function route(request, env = {}, opts = {}) {
 // The second-level header carries an empty [data-flisk-login] element; for a signed-in visitor it is filled with the login, so the
 // org bar's profile icon can read it. Those responses are per-visitor, so they are private and never cached. Signed-out pages are untouched.
 const LOGIN_HOOK = '<span data-flisk-login hidden></span>';
+const OLD_TAB = 'You switched to another account in another tab. Nothing was changed.';
+const namedForms = async (res, id) => ((res.headers.get('content-type') || '').startsWith('text/html') ? new Response(forAccount(await res.text(), id), res) : res);
 export async function handle(request, env = {}, opts = {}) {
-  const res = await route(request, env, opts);
+  const url = new URL(request.url);
+  const own = /^\/(console|auth\/signout)(\/|$)/.test(url.pathname) ? await auth.read(request, { ...env, PUBLIC_ORIGIN: env.PUBLIC_ORIGIN || url.origin }) : null;
+  if (request.method === 'POST' && isOldTab(url, own)) {
+    return html(messagePage('You switched account', `${OLD_TAB} You are signed in as ${own.login}.`), 409);
+  }
+  const res = own ? await namedForms(await route(request, env, opts), own.id) : await route(request, env, opts);
   if (request.method !== 'GET' || !/flisk_host=/.test(request.headers.get('cookie') || '') || !(res.headers.get('content-type') || '').startsWith('text/html')) return res;
   const login = (await auth.read(request, { ...env, PUBLIC_ORIGIN: env.PUBLIC_ORIGIN || new URL(request.url).origin }))?.login;
   if (!login) return res;

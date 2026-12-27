@@ -195,7 +195,7 @@ describe('cabinet reloads', () => {
     expect(h).toContain('not chosen yet');
     // one list: an unconnected provider is not a radio choice; it is under Connect a provider
     expect(h).not.toMatch(/name="provider" value="render"/);
-    expect(h).toContain('action="/console/providers/render/connect"');
+    expect(h).toContain('action="/console/providers/render/connect?as=1"');
     expect(h).not.toContain('section=providers');
     expect(h).not.toMatch(/>untested</);
     expect(h).toMatch(/name="provider" value="demo"(?! disabled)/);
