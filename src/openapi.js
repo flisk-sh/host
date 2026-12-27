@@ -14,7 +14,7 @@ const maybe = (type, description) => ({ type: [type, 'null'], description });
 const PUBLIC = [];
 const WITH_KEY = {
   401: problem('No host key, or one that was revoked or is unknown.'),
-  429: problem('More than 120 calls in a minute for your account. Wait a minute.'),
+  429: { ...problem('More than 120 calls in a minute for your account.'), headers: { 'Retry-After': { description: 'Seconds to wait.', schema: { type: 'integer' } } } },
 };
 const HOST_ID = { name: 'id', in: 'path', required: true, description: 'The `id` of the host from the list, such as `host_render_srv-1`.', schema: text() };
 const HOST = {
