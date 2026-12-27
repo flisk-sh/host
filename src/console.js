@@ -15,7 +15,7 @@ const CSS = `
 .cab aside{border-right:1px solid var(--ink);padding:18px 0;display:flex;flex-direction:column}
 .cab aside a{display:block;padding:10px 20px;text-decoration:none;font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em}
 .cab aside a:hover{background:var(--card)}.cab aside a.on{background:var(--ink);color:var(--paper)}
-.cab aside form{margin-top:auto;padding:16px 20px 0}.who{font:12px var(--mono);color:var(--dim);margin-bottom:8px;display:block}
+.cab aside form{margin-top:auto;padding:16px 20px 0}.cab aside form .btn{display:inline-block;padding:11px 16px;margin:0 6px 6px 0;font:600 12px/1 var(--mono)}.cab aside form .btn:hover{background:var(--card)}.who{font:12px var(--mono);color:var(--dim);margin-bottom:8px;display:block}
 .cab main{padding:24px 28px 56px;min-width:0}.cab h1{margin:0 0 6px;font:450 34px/1.05 var(--head);letter-spacing:-.016em}.cab h2{font-size:20px;margin:30px 0 10px}
 .note{color:var(--dim);font-size:13px}.msg{padding:10px 14px;border:1px solid var(--green);margin:14px 0;background:var(--card)}.msg.err{border-color:var(--red);color:var(--red)}
 .btn{font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:11px 16px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
@@ -27,7 +27,7 @@ td code,.cred{font:13px var(--mono);word-break:break-all}.cred{display:block;bac
 .pc h3{margin:0 0 6px;font-size:17px}.pc .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pc form{margin:0}
 .picker{display:grid;gap:0;border:1px solid var(--ink)}.pk{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-bottom:1px solid var(--ink);background:var(--card);cursor:pointer}.pk:last-child{border-bottom:0}.pk.sel{outline:2px solid var(--green);outline-offset:-2px}.pk.off{opacity:.7;cursor:default}.pk input{margin-top:4px}.pk span{min-width:0}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink);margin:16px 0}.stats div{padding:14px;border-right:1px solid var(--ink)}.stats div:last-child{border:0}.stats b{display:block;font:600 30px var(--head)}
-@media (max-width:760px){.cab{grid-template-columns:1fr}.cab aside{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--ink);padding:0}.cab aside a{padding:12px 14px}.cab aside form{display:none}.cab main{padding:18px 16px 40px}.stats{grid-template-columns:1fr}.stats div{border-right:0;border-bottom:1px solid var(--ink)}}
+@media (max-width:760px){.cab{grid-template-columns:1fr}.cab aside{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--ink);padding:0}.cab aside a{padding:12px 14px}.cab aside form{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;margin:0;padding:10px 14px}.cab aside form .who{margin:0 auto 0 0}.cab main{padding:18px 16px 40px}.stats{grid-template-columns:1fr}.stats div{border-right:0;border-bottom:1px solid var(--ink)}}
 `;
 
 const when = (iso) => (iso ? new Date(iso).toISOString().slice(0, 16).replace('T', ' ') : '');
@@ -119,7 +119,7 @@ export function cabinetPage({ origin, login, section = 'overview', hosts = [], k
     noindex: true,
     extraCss: CSS,
     cta: ['/console?section=hosts', 'New host'],
-    body: `<div class="cab"><aside>${nav}<form method="post" action="/auth/signout"><span class="who">@${esc(login)}</span><button class="btn o" type="submit">Sign out</button></form></aside><main>${body}</main></div>`,
+    body: `<div class="cab"><aside>${nav}<form method="post" action="/auth/signout"><span class="who">@${esc(login)}</span><a class="btn o" href="/auth/start?switch=1&amp;next=/console">Switch account</a><button class="btn o" type="submit">Sign out</button></form></aside><main>${body}</main></div>`,
   });
 }
 
