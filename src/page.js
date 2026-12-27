@@ -154,6 +154,7 @@ export function ratingPage(rows, rated) {
     .join('\n');
   return shell({
     path: '/rating',
+    canonical: 'https://host.flisk.si/rating',
     title: 'Sandbox rating: no card, with a link',
     description: 'Hosted sandbox providers ranked by two things: can you start with no credit card, and does the sandbox give you a public link to your app.',
     extraCss: RATING_CSS,
