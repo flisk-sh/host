@@ -2,6 +2,7 @@ import { FAVICON_PATH } from './favicon.js';
 import { HOSTS, CHECKED } from './hosts.js';
 import { ranked, RATED } from './rating.js';
 import { hostsPage } from './home.js';
+import { openapi } from './openapi.js';
 import { esc, ratingPage } from './page.js';
 import { cabinetPage, docsPage, messagePage } from './console.js';
 import { PROVIDERS, hostRef, parseRef } from './providers/index.js';
@@ -41,6 +42,7 @@ Free places to run your own agent pods, and a cabinet that starts a pod host (fl
 
 - Catalog of hosts and the catch for each (checked ${CHECKED}): ${o}/ and ${o}/v1/hosts-catalog (JSON)
 - Cabinet (GitHub sign-in): ${o}/console
+- Description of the API: ${o}/openapi.json (OpenAPI 3.1)
 - API (Bearer host_ key): GET /v1/providers, GET|POST /v1/hosts {"provider": "..."}, GET|DELETE /v1/hosts/:id
 - Result: a credential token@https://address for the Fleet pod provider on https://fleet.flisk.si
 - Pods on these hosts are not sandboxes: trusted code only.
@@ -143,6 +145,7 @@ async function route(request, env = {}, opts = {}) {
   if (request.method === 'GET' && path === '/docs') return html(docsPage(origin), 200, { 'cache-control': 'public, max-age=300' });
   if (request.method === 'GET' && (path === '/rating' || path === '/rating/')) return html(ratingPage(ranked(), RATED), 200, { 'cache-control': 'public, max-age=300' });
   if (request.method === 'GET' && path === '/v1/sandbox-rating') return Response.json({ rated: RATED, sandboxes: ranked() }, { headers: { 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=300' } });
+  if (request.method === 'GET' && path === '/openapi.json') return Response.json(openapi(origin), { headers: { 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=300' } });
   if (request.method === 'GET' && path === '/v1/hosts-catalog') return Response.json({ checked: CHECKED, hosts: HOSTS }, { headers: { 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=300' } });
 
   if (request.method === 'GET' && path === FAVICON_PATH) return new Response(ICON_SVG, { headers: { 'content-type': 'image/svg+xml', 'cache-control': 'public, max-age=86400' } });
