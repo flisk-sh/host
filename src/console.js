@@ -12,22 +12,22 @@ const SECTIONS = [
 
 const CSS = `
 .cab{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:70vh}
-.cab aside{border-right:1px solid var(--ink);padding:18px 0;display:flex;flex-direction:column}
-.cab aside a{display:block;padding:10px 20px;text-decoration:none;font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.cab aside{border-right:1px solid var(--line);padding:18px 0;display:flex;flex-direction:column}
+.cab aside a{display:block;padding:10px 20px;text-decoration:none;font:500 15px/1.2 var(--sans);border-radius:9px;margin:0 12px 2px 0}
 .cab aside a:hover{background:var(--card)}.cab aside a.on{background:var(--ink);color:var(--paper)}
-.cab aside form{margin-top:auto;padding:16px 20px 0}.cab aside form .btn{display:inline-block;padding:11px 16px;margin:0 6px 6px 0;font:600 12px/1 var(--mono)}.cab aside form .btn:hover{background:var(--card)}.who{font:12px var(--mono);color:var(--dim);margin-bottom:8px;display:block}
+.cab aside form{margin-top:auto;padding:16px 20px 0}.cab aside form .btn{display:inline-block;padding:11px 16px;margin:0 6px 6px 0}.cab aside form .btn:hover{background:var(--card)}.who{font:12px var(--mono);color:var(--dim);margin-bottom:8px;display:block}
 .cab main{padding:24px 28px 56px;min-width:0}.cab h1{margin:0 0 6px;font:450 34px/1.05 var(--head);letter-spacing:-.016em}.cab h2{font-size:20px;margin:30px 0 10px}
-.note{color:var(--dim);font-size:13px}.msg{padding:10px 14px;border:1px solid var(--green);margin:14px 0;background:var(--card)}.msg.err{border-color:var(--red);color:var(--red)}
-.btn{font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:11px 16px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
-.btn.g{background:var(--green);border-color:var(--green);color:#04130a}.btn.o{background:transparent;color:var(--ink)}
-input[type=text],input[type=password],select{font:14px var(--mono);padding:10px 12px;border:1px solid var(--ink);background:var(--card);color:var(--ink);min-width:0;max-width:100%}
-table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--ink);vertical-align:top}th{font:500 11px var(--mono);text-transform:uppercase;color:var(--dim)}
+.note{color:var(--dim);font-size:13px}.msg{padding:10px 14px;border-radius:12px;border:1px solid var(--green);margin:14px 0;background:var(--card)}.msg.err{border-color:var(--red);color:var(--red)}
+.btn{font:500 15px/1.2 var(--sans);padding:11px 16px;border:1px solid var(--ink);border-radius:9px;background:var(--ink);color:var(--paper);cursor:pointer}
+.btn.g{background:var(--acc);border-color:var(--acc);color:var(--paper)}.btn.o{background:transparent;border-color:var(--line);color:var(--ink)}
+input[type=text],input[type=password],select{border-radius:9px;font:14px var(--mono);padding:10px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-width:0;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font:500 11px var(--mono);text-transform:uppercase;color:var(--dim)}
 td code,.cred{font:13px var(--mono);word-break:break-all}.cred{display:block;background:#0a0a0e;color:#e8e8e0;padding:10px 12px;margin:6px 0}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:0;border:1px solid var(--ink)}.pc{padding:14px;border:0;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--card)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}.pc{padding:14px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card)}
 .pc h3{margin:0 0 6px;font-size:17px}.pc .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pc form{margin:0}
-.picker{display:grid;gap:0;border:1px solid var(--ink)}.pk{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-bottom:1px solid var(--ink);background:var(--card);cursor:pointer}.pk:last-child{border-bottom:0}.pk.sel{outline:2px solid var(--green);outline-offset:-2px}.pk.off{opacity:.7;cursor:default}.pk input{margin-top:4px}.pk span{min-width:0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink);margin:16px 0}.stats div{padding:14px;border-right:1px solid var(--ink)}.stats div:last-child{border:0}.stats b{display:block;font:600 30px var(--head)}
-@media (max-width:760px){.cab{grid-template-columns:1fr}.cab aside{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--ink);padding:0}.cab aside a{padding:12px 14px}.cab aside form{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;margin:0;padding:10px 14px}.cab aside form .who{margin:0 auto 0 0}.cab main{padding:18px 16px 40px}.stats{grid-template-columns:1fr}.stats div{border-right:0;border-bottom:1px solid var(--ink)}}
+.picker{display:grid;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}.pk{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--card);cursor:pointer}.pk:last-child{border-bottom:0}.pk.sel{outline:2px solid var(--acc);outline-offset:-2px}.pk.off{opacity:.7;cursor:default}.pk input{margin-top:4px}.pk span{min-width:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);margin:16px 0}.stats div{padding:14px;border-right:1px solid var(--line)}.stats div:last-child{border:0}.stats b{display:block;font:600 30px var(--head)}
+@media (max-width:760px){.cab{grid-template-columns:1fr}.cab aside{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line);padding:0}.cab aside a{padding:12px 14px}.cab aside form{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;margin:0;padding:10px 14px}.cab aside form .who{margin:0 auto 0 0}.cab main{padding:18px 16px 40px}.stats{grid-template-columns:1fr}.stats div{border-right:0;border-bottom:1px solid var(--line)}}
 `;
 
 const when = (iso) => (iso ? new Date(iso).toISOString().slice(0, 16).replace('T', ' ') : '');

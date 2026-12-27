@@ -10,11 +10,9 @@
  ],
  "cta": "控制台",
  "home": "Host 首页",
- "h1": "免费运行<br>你的 AI 智能体。",
+ "h1": "<span class=\"px\">免费运行</span><br>你的 AI 智能体。",
  "lede": "用免费密钥，把你的智能体放到下面列出的免费机器上，让它一直在线。",
  "seeAll": "查看列表",
- "shortTitle": "免费开始，无需绑卡",
- "shortNote": "每个都有限制，依赖它之前请先看清楚。",
  "factAll": "个已核查的选项",
  "factNoCard": "个免费开始且无需绑卡",
  "factChecked": "最近核查：{checked}",
@@ -26,26 +24,136 @@
   "Fleet →",
   "免费 AI 模型 →"
  ],
- "where": "去哪里",
  "catchLabel": "限制：",
- "noCard": " · 无需银行卡",
- "card": " · 需要银行卡",
  "note1": "“Pod”是单个智能体运行的小空间。想用托管沙箱？请看{rating}。上面的 E2B 就是其中之一：fleet 直接调用它的沙箱 API，所以在 fleet 中连接 E2B 密钥即可，无需运行 fleetd。",
  "ratingLink": "无需银行卡且有链接的沙箱评分（英文）",
- "note2": "{checked} 检查，来源为各厂商的公开页面和我们自己的试用。标记为“推荐使用”的条目经过实际运行；其他条目仅来自厂商页面。限制会变化：依赖前请先阅读厂商页面。这些主机上的 Pod 不是沙箱：只用于你自己的智能体，切勿运行陌生人的代码。",
- "setup": "在任意 Docker 主机上 4 步设置 fleetd",
+ "note2": "{checked} 检查，来源为各厂商的公开页面和我们自己的试用。只有“我们跑过”下的条目经过实际运行验证；其他条目若试用过会注明，其余仅来自厂商页面。限制会变化：依赖前请先阅读厂商页面。这些主机上的 Pod 不是沙箱：只用于你自己的智能体，切勿运行陌生人的代码。",
+ "setup": "<em>4 步</em>设置 fleetd",
  "steps": [
   "准备一台运行 Docker 且有公开 https 地址的主机（从上面选一个），记下它的地址。",
-  "最简单：运行现成镜像 <code>ghcr.io/flisk-sh/fleetd:latest</code>（端口 7860）。或者把 <a href=\"{repo}\">fleet 仓库</a>中的 <code>fleetd.mjs</code> 和下面这个 <code>Dockerfile</code> 放进一个文件夹并构建：<pre>{dockerfile}</pre>",
+  "最简单：运行现成镜像 <code>ghcr.io/flisk-sh/fleetd:latest</code>（端口 7860）。或者把 <a href=\"{repo}\">fleet 仓库</a>中的 <code>fleetd.mjs</code> 和下面的 <code>Dockerfile</code> 放进一个文件夹并构建。",
   "在主机设置中添加一个密钥 <code>FLEETD_TOKEN</code>：任意 16 个字符以上的随机字符串。",
   "在 fleet 中，用 <code>token@https://your-host-address</code> 连接提供方 <b>Fleet pod</b>。先检查：<code>curl https://your-host-address/health</code> 应返回 <code>{\"ok\":true}</code>。"
  ],
- "bench": "给你自己的 Pod 计时",
+ "bench": "给<em>你自己的 Pod</em> 计时",
  "benchNote": "想知道同时运行多个 Pod 是否对你的智能体有帮助？Fleet 提供一个可用你自己的密钥运行的基准测试，不会向我们发送任何数据。它会依次、并发以及在预热的 Pod 上运行相同任务，然后打印耗时和所有失败。",
  "benchSteps": [
   "获取 fleet 仓库：<code>git clone https://github.com/flisk-sh/fleet</code>。",
   "无需账号即可试用：<code>bun scripts/bench-local.mjs</code> 会针对你自己电脑上的 fleetd 运行。",
   "针对你自己的主机或云：<code>FLEET_KEY=fleet_... PROVIDER=fleetpod PROVIDER_KEY=token@https://your-host-address bun scripts/bench-fanout.mjs</code>。"
  ],
- "benchEnd": "当任务之间互不依赖时，同时运行多个 Pod 更快。也请看失败一列：快但失败的运行不算结果。"
+ "benchEnd": "当任务之间互不依赖时，同时运行多个 Pod 更快。也请看失败一列：快但失败的运行不算结果。",
+ "flow": {
+  "agent": "你的智能体",
+  "agentCap": "任意智能体",
+  "need": "需要一台电脑",
+  "tile": "Host 标志：机架上的三台服务器"
+ },
+ "groups": {
+  "use": [
+   "我们跑过",
+   "用真实账号试过"
+  ],
+  "limited": [
+   "免费但有限制",
+   "会休眠、停止或用完"
+  ],
+  "unchecked": [
+   "尚未试用",
+   "仅来自厂商页面"
+  ],
+  "card": [
+   "需要银行卡",
+   "开始之前就要绑卡"
+  ],
+  "paid": [
+   "仅限付费方案",
+   "没有免费起步"
+  ]
+ },
+ "where": "<span class=\"px\">{n}</span> 个去处，<em>以及各自的限制</em>",
+ "noCard": "无需银行卡",
+ "card": "需要银行卡",
+ "vendor": "厂商页面",
+ "duo": {
+  "title": "每个免费去处<br><em>都有限制</em>",
+  "left": "页面上写的",
+  "right": "实际会遇到的",
+  "sum": "有限制的",
+  "rows": [
+   [
+    "northflank",
+    "“无需银行卡”",
+    "创建服务时需要银行卡"
+   ],
+   [
+    "huggingface",
+    "Docker Spaces",
+    "灰色不可用，标为付费"
+   ],
+   [
+    "e2b",
+    "免费版，无需银行卡",
+    "一次性 100 美元额度"
+   ],
+   [
+    "render",
+    "免费 Web 服务",
+    "闲置 15 分钟后休眠"
+   ],
+   [
+    "vpsfree",
+    "无需信用卡",
+    "10 天，之后需手动续期"
+   ]
+  ],
+  "open": "整份列表都是开放数据。",
+  "openNote": "无需密钥，可直接用在你自己的智能体里。"
+ },
+ "size": {
+  "title": "从 192 MB<br><em>到 24 GB</em>",
+  "aside": "免费机器的内存，<br>以各厂商公布的为准",
+  "note": "蓝色表示 1 GB 或更多。512 MB 略低于 fleetd 的理想内存，256 MB 则太小。每往上一格是四倍。"
+ },
+ "setupNote": "适用于任何能运行 Docker 的主机。",
+ "tabs": [
+  "现成镜像",
+  "Dockerfile",
+  "检查",
+  "Host API"
+ ],
+ "start": {
+  "title": "或者让 Host <em>替你启动</em>",
+  "connectors": "{n} 个连接器",
+  "notRun": "尚未实际运行",
+  "connNote": "根据各提供方的文档编写，还没有一个在真实账号上启动过主机，可能会遇到问题。",
+  "keys": "你的密钥只属于你",
+  "keyRows": [
+   [
+    "你的主机商密钥",
+    "加密保存"
+   ],
+   [
+    "你的 Host 密钥",
+    "只存哈希"
+   ],
+   [
+    "主机商密钥显示为",
+    "最后 4 个字符"
+   ],
+   [
+    "经过 Flisk 的钱",
+    "没有"
+   ]
+  ],
+  "keyNote": "你用自己的账号直接向提供方付费。",
+  "back": "你会得到什么",
+  "backNote": "把它粘贴到 Fleet，作为提供方 <b>Fleet pod</b>。之后你的智能体就在那里获得 Pod。",
+  "limit": [
+   "API 调用",
+   "每分钟 {n} 次"
+  ]
+ },
+ "end": "一台免费的电脑<br><em>给你的智能体。</em>",
+ "safe": "这些主机上的 Pod 不是沙箱。只用于你自己的智能体，切勿运行陌生人的代码。"
 }

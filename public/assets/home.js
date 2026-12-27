@@ -1,0 +1,88 @@
+// The moving parts of the home page. Everything here is extra: without it the page shows the same text, list and code.
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)');
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const seen = (el, at) => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); el.classList.add('seen'); } }, { threshold: at }); o.observe(el); };
+seen($('.duo'), 0.3); seen($('#chart'), 0.25);
+
+// A link such as /#render opens that entry of the list.
+const openEntry = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1))?.querySelector(':scope > details'); if (d) d.open = true; };
+addEventListener('hashchange', openEntry); openEntry();
+
+// ---- code: the blocks become tabs
+{
+  const box = $('#codes'), heads = $$('h3', box), panels = $$('pre', box), bar = document.createElement('div');
+  bar.className = 'tabs'; bar.setAttribute('role', 'tablist');
+  const pick = (n, focus) => tabs.forEach((t, i) => { t.setAttribute('aria-selected', i === n); t.tabIndex = i === n ? 0 : -1; panels[i].hidden = i !== n; if (i === n && focus) t.focus(); });
+  const tabs = heads.map((h, i) => {
+    const t = document.createElement('button');
+    t.type = 'button'; t.id = `tab-${i}`; t.textContent = h.textContent; t.setAttribute('role', 'tab'); t.setAttribute('aria-controls', `code-${i}`);
+    panels[i].id = `code-${i}`; panels[i].setAttribute('role', 'tabpanel'); panels[i].setAttribute('aria-labelledby', t.id);
+    t.addEventListener('click', () => pick(i));
+    t.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick((i + d + heads.length) % heads.length, true); } });
+    bar.append(t); return t;
+  });
+  box.prepend(bar); pick(0);
+}
+
+// ---- first screen: one request after another, each to another kind of place
+{
+  const stage = $('#stage'), svg = $('.wires', stage), tileBox = $('#tile'), canvas = $('canvas', tileBox), agent = $('#agent'), need = $('#need'), say = $('#say');
+  const groups = JSON.parse($('#places').textContent), rows = $$('.kind', stage), leds = rows.map((r) => $('.led', r)), turn = groups.map(() => 0);
+  const add = (c) => { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); if (c) { p.setAttribute('class', 'on'); p.style.setProperty('--c', c); } svg.append(p); return p; };
+  const line = add(), wires = groups.map(() => add());
+  let rack = null, run = 0;
+
+  const draw = () => {
+    const o = svg.getBoundingClientRect(), at = (e) => { const r = e.getBoundingClientRect(); return { l: r.left - o.left, r: r.right - o.left, b: r.bottom - o.top, x: r.left - o.left + r.width / 2, y: r.top - o.top + r.height / 2 }; };
+    const a = at(agent), c = at(tileBox), w = c.r - c.l;
+    line.setAttribute('d', `M${a.r} ${a.y}L${c.l + w * 0.2} ${a.y}`);
+    leds.forEach((led, i) => {
+      const e = at(led);
+      if (e.l > c.r - w * 0.25) { const x = c.r - w * 0.16, m = (e.l - x) * 0.55; wires[i].setAttribute('d', `M${x} ${c.y}C${x + m} ${c.y} ${e.l - m - 8} ${e.y} ${e.l - 8} ${e.y}`); }
+      else { const x = e.l - 17, y = c.b - w * 0.08; wires[i].setAttribute('d', `M${c.x} ${y}C${c.x} ${y + 40} ${x} ${y + 4} ${x} ${y + 58}L${x} ${e.y - 11}Q${x} ${e.y} ${x + 11} ${e.y}`); }
+    });
+  };
+  // a short bright dash that runs along a wire
+  const send = (path, color, live, ms) => new Promise((done) => {
+    const n = path.getTotalLength(), d = add(color), L = 34, t0 = performance.now();
+    d.classList.add('dash'); d.setAttribute('d', path.getAttribute('d')); d.style.strokeDasharray = `0 ${n}`;
+    const step = (now) => {
+      const k = Math.min(1, Math.max(0, now - t0) / ms), e = k < 0.5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2;
+      if (k === 1 || !live()) { d.remove(); return done(); }
+      d.style.strokeDasharray = `${L} ${n + L}`; d.style.strokeDashoffset = L - e * (n + L); requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+  const light = (i) => { rows.forEach((r, n) => r.classList.toggle('on', n === i)); wires.forEach((w, n) => { w.setAttribute('class', n === i ? 'on' : ''); w.style.setProperty('--c', groups[n].color); }); if (i >= 0) svg.append(wires[i]); };
+  const tell = (i) => {
+    const g = groups[i], [name, size] = g.hosts[turn[i]++ % g.hosts.length], b = document.createElement('b');
+    b.textContent = `${name}:`; say.style.setProperty('--c', g.color); say.replaceChildren(b, ` ${size}`);
+  };
+  let shown = true;
+  new IntersectionObserver(([e]) => { shown = e.isIntersecting; }).observe(stage);
+  const go = async (first, stay) => {
+    const id = ++run, live = () => run === id;
+    if (REDUCED.matches) { light(first); tell(first); return; }
+    for (let i = first; live(); i = (i + 1) % groups.length) {
+      while ((document.hidden || !shown) && live()) await wait(400);
+      if (!live()) return;
+      const c = groups[i].color; light(-1);
+      agent.classList.add('hit'); await wait(110); agent.classList.remove('hit'); need.classList.add('hit');
+      await send(line, c, live, 520); need.classList.remove('hit'); if (!live()) return;
+      rack?.kick(c); await wait(170); await send(wires[i], c, live, 620); if (!live()) return;
+      light(i); tell(i); await wait(i === first && stay ? 5000 : 2600);
+    }
+  };
+  rows.forEach((r, i) => r.addEventListener('click', () => go(i, true)));
+  canvas.addEventListener('click', () => go((rows.findIndex((r) => r.classList.contains('on')) + 1) % groups.length));
+  new ResizeObserver(draw).observe(stage); document.fonts?.ready.then(draw); draw(); go(0);
+
+  // The 3D mark is 600 KB of script, so it comes after the page and never on a data saver. Until then the flat mark stands there.
+  const load = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
+  const model = async () => {
+    if (navigator.connection?.saveData) return;
+    try { await load('/assets/three-r128.min.js'); await load('/assets/rack.js'); rack = window.hostRack(canvas, REDUCED); if (rack) tileBox.classList.add('live'); } catch { /* the flat mark stays */ }
+  };
+  if (document.readyState === 'complete') model(); else addEventListener('load', model, { once: true });
+}

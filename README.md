@@ -2,7 +2,7 @@
 
 host.flisk.si is a short list of free places to run a fleetd pod host (for fleet.flisk.si), with the catch for each.
 
-The public catalog lives in [`src/hosts.js`](src/hosts.js). The project is a Cloudflare Worker with a D1 database.
+The public catalog lives in [`src/hosts.json`](src/hosts.json). The home page is [`src/home.js`](src/home.js), its look is in [`src/home-css.js`](src/home-css.js), its text in [`src/copy/`](src/copy), and its moving parts in [`public/assets/`](public/assets) ([why it looks like this](docs/adr/home-in-the-treg-style.md)). The project is a Cloudflare Worker with a D1 database.
 
 Host keeps one row a login with its GitHub id (`host_people`, `src/people.js`): a login name can pass to another person, the id cannot. It is set at sign-in, filled for older rows from `api.github.com/users/<login>`, and left empty where the account is newer than the rows.
 
