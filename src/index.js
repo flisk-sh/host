@@ -79,7 +79,7 @@ const HEADERS = { 'content-type': 'text/html; charset=utf-8' };
 const html = (body, status = 200, extra = {}) => new Response(body, { status, headers: { ...HEADERS, ...extra } });
 const NOT_FOUND_HTML = '<!doctype html>\n<meta charset="utf-8">\n<title>Page not found</title><script src="https://flisk.si/assets/bar.js" defer></script><script src="https://flisk.si/assets/footer.js" defer></script>\n<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=2">\n<style>body{font:400 16px/1.5 "Flisk Sans",system-ui,sans-serif}</style>\n<p>Nothing lives at this address. <a href="/">Go home</a>.</p>\n';
 const notFound = () => html(NOT_FOUND_HTML, 404, { 'cache-control': 'public, max-age=300' });
-const json = (status, body) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
+const json = (status, body, extra = {}) => Response.json(body, { status, headers: { 'cache-control': 'no-store', ...extra } });
 const redirect = (to, extra = {}) => new Response(null, { status: 303, headers: { location: to, ...extra } });
 const safeNext = (n) => (/^\/console(\?[\w=&%.-]*)?$/.test(n || '') ? n : '/console');
 
@@ -242,7 +242,7 @@ async function route(request, env = {}, opts = {}) {
   if (path.startsWith('/v1/')) {
     const login = await loginForKey(env, bearer(request));
     if (!login) return json(401, { error: `missing, revoked or unknown host key. Create one at ${origin}/console?section=keys and send it as "Authorization: Bearer host_..."` });
-    if (await overMinuteLimit(login, { cache: env.LIMIT_CACHE })) return json(429, { error: 'too many requests for this account: at most 120 a minute' });
+    if (await overMinuteLimit(login, { cache: env.LIMIT_CACHE })) return json(429, { error: 'too many requests for this account: at most 120 a minute' }, { 'retry-after': String(Math.ceil((60_000 - (Date.now() % 60_000)) / 1000)) });
     if (path === '/v1/providers' && request.method === 'GET') {
       const conn = await listConnections(env, login);
       return json(200, { providers: Object.entries(providers).map(([id, p]) => ({ id, label: p.label, connected: !!p.demo || !!conn[id], untested: !!p.untested })) });

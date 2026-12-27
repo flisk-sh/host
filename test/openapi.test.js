@@ -68,3 +68,13 @@ test('every call answers what it says', async () => {
   expect((await call('DELETE', '/v1/hosts/none', { template })).status).toBe(404);
   expect((await listHosts(env, 'tester'))[0].removed).toBeTruthy();
 });
+
+test('the 121st call in a minute says how long to wait', async () => {
+  const { env } = await start();
+  const { key } = await createKey(env, 'tester', 'fast');
+  env.LIMIT_CACHE = { match: async () => new Response('120'), put: async () => {} };
+  const res = await handle(new Request(`${O}/v1/hosts`, { headers: { authorization: `Bearer ${key}` } }), env);
+  const wait = Number(res.headers.get('retry-after'));
+  expect([res.status, wait > 0 && wait <= 60]).toEqual([429, true]);
+  expect(Object.entries(doc.paths).flatMap(([path, methods]) => Object.entries(methods).filter(([, call]) => call.responses?.[429] && !call.responses[429].headers?.['Retry-After']).map(([method]) => `${method} ${path}`))).toEqual([]);
+});
