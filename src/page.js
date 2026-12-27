@@ -102,7 +102,7 @@ export const FONTS = FLISK_SANS;
 export const FONT_PRECONNECT = '';
 const HOST_IMAGE = 'https://raw.githubusercontent.com/flisk-sh/flisk-emoji/main/apps/png/host-512.png';
 const THEME_COLOR_META = '<meta name="theme-color" content="#fcfbf8"><meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#10110f" media="(prefers-color-scheme: dark)">';
-export const headMetadata = ({ title, description = '', canonical = '', noindex = false, alternates = '' }) =>
+const headMetadata = ({ title, description = '', canonical = '', noindex = false, alternates = '' }) =>
   `${THEME_COLOR_META}<title>${esc(title)}</title>${description ? `\n<meta name="description" content="${esc(description)}">` : ''}${noindex ? '\n<meta name="robots" content="noindex">' : ''}` +
   (canonical ? `
 <link rel="canonical" href="${esc(canonical)}">${alternates}
@@ -117,12 +117,16 @@ export const headMetadata = ({ title, description = '', canonical = '', noindex 
 <meta name="twitter:image" content="${HOST_IMAGE}">` : '');
 // Our own page counter, the Flisk header and the Flisk footer: every page of this site loads the shared ones and has none of its own.
 export const FLISK_SCRIPTS = '<script defer data-domain="host.flisk.si" src="https://flisk.sh/a.js"></script><script src="https://flisk.si/assets/bar.js" data-product="Host" data-icon="host" data-accent="#2b54e0" data-free-key data-key-url="/console?section=keys" data-text="Free places to run your own agent pods." defer></script><script src="https://flisk.si/assets/footer.js" defer></script>';
-// A full page around `body`, with the standard header. Cabinet pages pass noindex.
-export const shell = ({ title, description = '', canonical = '', body, extraCss = '', noindex = false, cta = ['/console', 'Console'], path = '' }) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-${headMetadata({ title, description, canonical, noindex })}
+// Every page of this site: the head, the shared Flisk scripts, the header, then `body`. `head` is what one page adds to its <head>.
+export const htmlPage = ({ lang = 'en', meta, css = '', head = '', header, body }) => `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+${headMetadata(meta)}
 <link rel="icon" href="${FAVICON_PATH}"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-${FONT_PRECONNECT}${FONTS}<style>${CSS}${extraCss}</style>${FLISK_SCRIPTS}</head><body><a class="skip" href="#main">Skip to content</a>
-${topbar({ name: 'Host', sw: SWITCH('host'), nav: SITE_NAV, cta, path })}<div class="frame"><div id="main" tabindex="-1">${body}</div></div></body></html>`;
+${FONT_PRECONNECT}${FONTS}<style>${CSS}${css}</style>${FLISK_SCRIPTS}${head}</head><body><a class="skip" href="#main">Skip to content</a>
+${topbar({ name: 'Host', sw: SWITCH('host'), nav: SITE_NAV, ...header })}${body}</body></html>`;
+
+// A page in one column with the standard header. Cabinet pages pass noindex.
+export const shell = ({ title, description = '', canonical = '', body, extraCss = '', noindex = false, cta = ['/console', 'Console'], path = '' }) =>
+  htmlPage({ meta: { title, description, canonical, noindex }, css: extraCss, header: { cta, path }, body: `<div class="frame"><div id="main" tabindex="-1">${body}</div></div>` });
 
 const RATING_CSS = `
 .rt{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--card);font-size:14px}

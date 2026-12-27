@@ -5,7 +5,7 @@ import { PROVIDERS } from './providers/index.js';
 import { FLEETD_IMAGE } from './providers/http.js';
 import { PER_MINUTE } from './limit.js';
 import { HOME_CSS } from './home-css.js';
-import { CSS, FLISK_SCRIPTS, FONTS, FREE_KEY_HREF, SWITCH, esc, headMetadata, topbar } from './page.js';
+import { FREE_KEY_HREF, esc, htmlPage } from './page.js';
 import en from './copy/en.json' with { type: 'json' };
 import zh from './copy/zh.json' with { type: 'json' };
 
@@ -93,12 +93,13 @@ export function hostsPage(origin = 'https://host.flisk.si', lang = 'en') {
   const catalog = new URL('/v1/hosts-catalog', origin).href;
   const primary = (extra) => `<a class="btn-key${extra}" href="${FREE_KEY_HREF}">${c.key}</a>`;
 
-  return `<!doctype html><html lang="${c.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-${headMetadata({ title: c.title, description: c.description, canonical: new URL(c.path, origin).href, alternates: hreflangLinks(origin) })}
-<link rel="icon" href="${FAVICON_PATH}"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-${FONTS}
-<style>${CSS}${HOME_CSS}</style>${FLISK_SCRIPTS}<script src="/assets/home.js" defer></script></head><body><a class="skip" href="#main">Skip to content</a>
-${topbar({ name: 'Host', sw: SWITCH('host'), nav, cta: ['/console', c.cta], lang: isZh ? 'zh' : 'en', path: c.path })}<main id="main" tabindex="-1">
+  return htmlPage({
+    lang: c.lang,
+    meta: { title: c.title, description: c.description, canonical: new URL(c.path, origin).href, alternates: hreflangLinks(origin) },
+    css: HOME_CSS,
+    head: '<script src="/assets/home.js" defer></script>',
+    header: { nav, cta: ['/console', c.cta], lang: isZh ? 'zh' : 'en', path: c.path },
+    body: `<main id="main" tabindex="-1">
 <section class="hero"><div class="wrap"><div class="stage" id="stage"><svg class="wires" aria-hidden="true"></svg>
 <div class="copy"><h1>${c.h1}</h1>
 <p class="lede">${c.lede}</p>
@@ -136,5 +137,6 @@ ${topbar({ name: 'Host', sw: SWITCH('host'), nav, cta: ['/console', c.cta], lang
 
 <section class="end"><div class="wrap"><div><h2>${c.end}</h2><p class="acts">${primary('')}<a class="quiet" href="${FLEETD_REPO}">${c.links[1]}</a></p><p class="note">${c.safe}</p>
 <div class="links"><a href="#setup">${c.links[0]}</a><a href="https://fleet.flisk.si">${c.links[2]}</a><a href="https://inference.flisk.si">${c.links[3]}</a></div></div><div class="badge" aria-hidden="true">${icon(112)}</div></div></section>
-</main><script type="application/json" id="places">${JSON.stringify(places).replace(/</g, '\\u003c')}</script></body></html>`;
+</main><script type="application/json" id="places">${JSON.stringify(places).replace(/</g, '\\u003c')}</script>`,
+  });
 }

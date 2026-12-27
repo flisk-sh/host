@@ -7,7 +7,7 @@ import { handle } from '../src/index.js';
 const get = async (path) => (await handle(new Request(`https://host.flisk.si${path}`), { SESSION_SECRET: 's3cret' })).text();
 const noCard = HOSTS.filter((h) => h.card === false && h.status !== 'paid');
 
-const text = (html) => html.replace(/<br>/g, '|').replace(/<[^>]+>/g, '');
+const text = (html) => html.split('<br>').map((line) => line.split(/<[^>]*>/).join('')).join('|');
 
 describe.each(['/', '/zh/'])('first screen of %s', (path) => {
   test('it has one row for each group, with the real number of hosts in it', async () => {
