@@ -63,11 +63,12 @@ addEventListener('hashchange', openEntry); openEntry();
   };
   let shown = true;
   new IntersectionObserver(([e]) => { shown = e.isIntersecting; }).observe(stage);
+  const away = () => document.hidden || !shown;
   const go = async (first, stay) => {
     const id = ++run, live = () => run === id;
     if (REDUCED.matches) { light(first); tell(first); return; }
     for (let i = first; live(); i = (i + 1) % groups.length) {
-      while ((document.hidden || !shown) && live()) await wait(400);
+      while (away() && live()) await wait(400);
       if (!live()) return;
       const c = groups[i].color; light(-1);
       agent.classList.add('hit'); await wait(110); agent.classList.remove('hit'); need.classList.add('hit');
@@ -76,9 +77,9 @@ addEventListener('hashchange', openEntry); openEntry();
       light(i); tell(i); await wait(i === first && stay ? 5000 : 2600);
     }
   };
-  rows.forEach((r, i) => r.addEventListener('click', () => go(i, true)));
-  canvas.addEventListener('click', () => go((rows.findIndex((r) => r.classList.contains('on')) + 1) % groups.length));
-  new ResizeObserver(draw).observe(stage); document.fonts?.ready.then(draw); draw(); go(0);
+  rows.forEach((r, i) => r.addEventListener('click', () => void go(i, true)));
+  canvas.addEventListener('click', () => void go((rows.findIndex((r) => r.classList.contains('on')) + 1) % groups.length));
+  new ResizeObserver(draw).observe(stage); void document.fonts?.ready.then(draw); draw(); void go(0);
 
   // The 3D mark is 600 KB of script, so it comes after the page and never on a data saver. Until then the flat mark stands there.
   const load = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
@@ -86,5 +87,5 @@ addEventListener('hashchange', openEntry); openEntry();
     if (navigator.connection?.saveData) return;
     try { await load('/assets/three-r128.min.js'); await load('/assets/rack.js'); rack = window.hostRack(canvas, REDUCED); if (rack) tileBox.classList.add('live'); } catch { /* the flat mark stays */ }
   };
-  if (document.readyState === 'complete') model(); else addEventListener('load', model, { once: true });
+  if (document.readyState === 'complete') void model(); else addEventListener('load', model, { once: true });
 }
