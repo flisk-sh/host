@@ -43,7 +43,7 @@ window.hostRack = (canvas, reduced) => {
   const t0 = performance.now(), hue = col('#ffffff');
   const draw = (now) => {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
-    const d = renderer.getPixelRatio(); if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) { renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+    const d = renderer.getPixelRatio(); if (canvas.width !== Math.floor(w * d) || canvas.height !== Math.floor(h * d)) { renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
     const still = reduced.matches, t = still ? 0 : (now - t0) / 1000, step = Math.min(3, (now - last) / 16.7); last = now;
     kick = still ? 0 : Math.max(0, kick - 0.014 * step);
     cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;

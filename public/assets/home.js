@@ -3,6 +3,8 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)');
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const seen = (el, at) => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); el.classList.add('seen'); } }, { threshold: at }); o.observe(el); };
+// Only with this class does the CSS hide what is still to appear, so a page where this file never arrives shows it all.
+document.documentElement.classList.add('js');
 seen($('.duo'), 0.3); seen($('#chart'), 0.25);
 
 // A link such as /#render opens that entry of the list.

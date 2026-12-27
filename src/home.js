@@ -97,7 +97,7 @@ export function hostsPage(origin = 'https://host.flisk.si', lang = 'en') {
 ${headMetadata({ title: c.title, description: c.description, canonical: new URL(c.path, origin).href, alternates: hreflangLinks(origin) })}
 <link rel="icon" href="${FAVICON_PATH}"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${FONTS}
-<style>${CSS}${HOME_CSS}</style><script>document.documentElement.classList.add('js')</script>${FLISK_SCRIPTS}<script src="/assets/home.js" defer></script></head><body><a class="skip" href="#main">Skip to content</a>
+<style>${CSS}${HOME_CSS}</style>${FLISK_SCRIPTS}<script src="/assets/home.js" defer></script></head><body><a class="skip" href="#main">Skip to content</a>
 ${topbar({ name: 'Host', sw: SWITCH('host'), nav, cta: ['/console', c.cta], lang: isZh ? 'zh' : 'en', path: c.path })}<main id="main" tabindex="-1">
 <section class="hero"><div class="wrap"><div class="stage" id="stage"><svg class="wires" aria-hidden="true"></svg>
 <div class="copy"><h1>${c.h1}</h1>

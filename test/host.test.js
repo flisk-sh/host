@@ -85,9 +85,9 @@ describe('host.flisk.si', () => {
     expect(pages[0]).toContain("'Flisk Sans'");
     expect(existsSync(new URL('../public/fonts/', import.meta.url))).toBe(false);
   });
-  test('the page runs only the shared Flisk scripts, its own /assets/home.js and two small inline ones', async () => {
+  test('the page runs only the shared Flisk scripts, its own /assets/home.js and the inline language pill', async () => {
     const html = await (await get('/')).text();
-    expect([...html.matchAll(/<script[^>]*>/g)].map((m) => m[0])).toEqual(['<script>', '<script defer data-domain="host.flisk.si" src="https://flisk.sh/a.js">', '<script src="https://flisk.si/assets/bar.js" data-product="Host" data-icon="host" data-accent="#2b54e0" data-free-key data-key-url="/console?section=keys" data-text="Free places to run your own agent pods." defer>', '<script src="https://flisk.si/assets/footer.js" defer>', '<script src="/assets/home.js" defer>', '<script>', '<script type="application/json" id="places">']);
+    expect([...html.matchAll(/<script[^>]*>/g)].map((m) => m[0])).toEqual(['<script defer data-domain="host.flisk.si" src="https://flisk.sh/a.js">', '<script src="https://flisk.si/assets/bar.js" data-product="Host" data-icon="host" data-accent="#2b54e0" data-free-key data-key-url="/console?section=keys" data-text="Free places to run your own agent pods." defer>', '<script src="https://flisk.si/assets/footer.js" defer>', '<script src="/assets/home.js" defer>', '<script>', '<script type="application/json" id="places">']);
   });
 });
 

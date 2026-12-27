@@ -11,7 +11,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans)
 .skip{position:absolute;left:-9999px;top:8px;z-index:99;padding:8px 14px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600}.skip:focus{left:8px;outline:2px solid var(--acc);outline-offset:2px}
 a{color:inherit}.m{font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;font-size:12px}
 .frame{max-width:1120px;margin:0 auto;padding:0 0 64px}.pad{padding:0 24px}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.hd{position:relative;z-index:20;background:color-mix(in srgb,var(--paper) 84%,transparent);border-bottom:1px solid var(--line)}@media (min-width:981px){.hd{position:sticky;top:0;backdrop-filter:blur(16px)}}
+.hd{position:relative;z-index:20;background:color-mix(in srgb,var(--paper) 84%,transparent);border-bottom:1px solid var(--line)}@media (min-width:981px){html{scroll-padding-top:88px}.hd{position:sticky;top:0;backdrop-filter:blur(16px)}}
 .top{display:flex;align-items:center;gap:8px;height:64px;max-width:1280px;margin:0 auto;padding:0 calc(var(--pad) - 8px);position:relative}
 .top.m{text-transform:none;letter-spacing:0;font:14px/1.3 var(--sans)}
 .top .brand{display:flex;align-items:center;padding:0 12px 0 8px;text-decoration:none;font:600 17px/1 var(--head);letter-spacing:-.02em}
