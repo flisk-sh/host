@@ -39,3 +39,11 @@ test('after a switch, a form of the old tab gets 409 and changes nothing', async
   expect((await post(e, ben, '/console/keys')).status).toBe(200);
   expect((await keys()).n).toBe(2);
 });
+
+test('every page tells the header which account it was drawn for, so its Log out can say so', async () => {
+  const e = env(), cookie = await cookieOf(e, 'ada', 1);
+  for (const path of ['/', '/console']) {
+    const html = await (await handle(new Request(O + path, { headers: { cookie } }), e)).text();
+    expect(html.match(/<span data-flisk-login[^>]*>@?ada<\/span>/g)).toEqual([expect.stringContaining(' data-flisk-as="1"')]);
+  }
+});
