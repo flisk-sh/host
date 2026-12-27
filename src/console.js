@@ -120,7 +120,7 @@ export function cabinetPage({ origin, login, section = 'overview', hosts = [], k
     noindex: true,
     extraCss: CSS,
     cta: ['/console?section=hosts', 'New host'],
-    body: `<div class="cab"><aside>${nav}<form method="post" action="/auth/signout"><span class="who">@${esc(login)}</span><a class="btn o" href="/auth/start?switch=1&amp;next=/console">Switch account</a><button class="btn o" type="submit">Sign out</button></form></aside><main>${body}</main></div>`,
+    body: `<script>window.fliskMenu={folded:true}</script><div class="cab"><aside>${nav}<form method="post" action="/auth/signout"><span class="who">@${esc(login)}</span><a class="btn o" href="/auth/start?switch=1&amp;next=/console">Switch account</a><button class="btn o" type="submit">Sign out</button></form></aside><main>${body}</main></div>`,
   });
 }
 
