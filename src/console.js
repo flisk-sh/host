@@ -99,7 +99,8 @@ function docsSection(origin) {
 GET    ${esc(origin)}/v1/hosts/:id
 DELETE ${esc(origin)}/v1/hosts/:id
 GET    ${esc(origin)}/v1/providers</pre>
-<p class="note">Providers are the ones you connected on the Providers page, plus <code>demo</code>. Host stops a host at its provider on DELETE.</p>`;
+<p class="note">Providers are the ones you connected on the Providers page, plus <code>demo</code>. Host stops a host at its provider on DELETE.</p>
+<p class="note">For tools and AI agents: <a href="/openapi.json">openapi.json</a> describes every call.</p>`;
 }
 
 function overviewSection({ hosts, keys, connections }) {
