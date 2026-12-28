@@ -1,7 +1,7 @@
 {
  "lang": "en",
  "path": "/",
- "title": "Host: free places to run your AI agent",
+ "title": "Flisk Host: free places to run your AI agent",
  "description": "Your AI agent needs a computer that stays on. A list of free ones, with the catch for each: Hugging Face Spaces, Oracle Always Free, Render, Koyeb, Fly and Cloudflare.",
  "nav": [
   "Rating",

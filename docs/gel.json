@@ -1,5 +1,6 @@
 {
   "mode": "block",
+  "finished": { "what": "Went on to a host", "event": ["open_host"] },
   "guards": {
     "secret-scan": "block",
     "pinned-actions": "report",

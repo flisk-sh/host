@@ -20,7 +20,7 @@ async function headValues(url = 'https://host.flisk.si/', env = {}) {
 describe('host.flisk.si', () => {
   test.each([
     ['canonical', 'https://host.flisk.si/'],
-    ['og:title', 'Host: free places to run your AI agent'],
+    ['og:title', 'Flisk Host: free places to run your AI agent'],
     ['og:description', 'Your AI agent needs a computer that stays on. A list of free ones, with the catch for each: Hugging Face Spaces, Oracle Always Free, Render, Koyeb, Fly and Cloudflare.'],
     ['og:image', 'https://raw.githubusercontent.com/flisk-sh/flisk-emoji/main/apps/png/host-512.png'],
     ['og:url', 'https://host.flisk.si/'],
@@ -219,4 +219,12 @@ describe('malformed percent escapes in host refs (#124)', () => {
       expect(await stopRes.text()).toContain('no such host');
     }
   });
+});
+
+test('the title names Flisk, and a click on a host counts as open_host', async () => {
+  for (const path of ['/', '/zh/']) {
+    const html = await (await get(path)).text();
+    expect(html).toMatch(/<title>[^<]*Flisk/);
+    expect(html).toContain('rel="noopener" data-flisk-event="open_host">');
+  }
 });

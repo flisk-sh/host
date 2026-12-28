@@ -85,7 +85,7 @@ export function hostsPage(origin = 'https://host.flisk.si', lang = 'en') {
     const x = text(h);
     const [first, rest] = firstSentence(x.catch);
     return `<article class="h" id="${esc(h.id)}"><details><summary>${mark(h)}<div><h3>${esc(h.name)}</h3><span class="sz">${esc(x.size)} · ${h.card ? c.card : h.status === 'paid' ? c.noCard : `<b>${c.noCard}</b>`}</span></div><div class="short"><b>${c.catchLabel}</b> ${esc(first)}</div><i aria-hidden="true"></i></summary>
-<div class="more"><p>${esc(x.why)}</p>${rest ? `<p><b>${c.catchLabel}</b> ${esc(rest)}</p>` : ''}<a href="${esc(h.url)}" rel="noopener">${c.vendor}: ${esc(h.name)} →</a></div></details></article>`;
+<div class="more"><p>${esc(x.why)}</p>${rest ? `<p><b>${c.catchLabel}</b> ${esc(rest)}</p>` : ''}<a href="${esc(h.url)}" rel="noopener" data-flisk-event="open_host">${c.vendor}: ${esc(h.name)} →</a></div></details></article>`;
   };
   const groups = GROUPS.map(([s, color]) => `<div style="--c:${color}"><div><h3><span class="led"></span>${esc(c.groups[s][0])}</h3><p class="cap">${esc(c.groups[s][1])}</p></div><div>${inGroup(s).map(entry).join('\n')}</div></div>`).join('\n');
 
