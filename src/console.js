@@ -4,10 +4,10 @@ import { HOSTS, LABEL } from './hosts.js';
 import { PROVIDERS } from './providers/index.js';
 
 const SECTIONS = [
-  ['overview', 'Overview'],
-  ['hosts', 'Hosts'],
-  ['keys', 'API keys'],
-  ['docs', 'Docs'],
+  ['overview', 'Overview', 'host'],
+  ['hosts', 'Hosts', 'fleet'],
+  ['keys', 'API keys', 'login'],
+  ['docs', 'Docs', 'doc'],
 ];
 
 const CSS = `
@@ -16,6 +16,8 @@ const CSS = `
 .cab aside a{display:block;padding:10px 20px;text-decoration:none;font:500 15px/1.2 var(--sans);border-radius:9px;margin:0 12px 2px 0}
 .cab aside a:hover{background:var(--card)}.cab aside a.on{background:var(--ink);color:var(--paper)}
 .cab aside form{margin-top:auto;padding:16px 20px 0}.cab aside form .btn{display:inline-block;padding:11px 16px;margin:0 6px 6px 0}.cab aside form .btn:hover{background:var(--card)}.who{font:12px var(--mono);color:var(--dim);margin-bottom:8px;display:block}
+/* The Flisk side menu (flisk.si/assets/side.js) says this while it stands beside the page: then it has these rows, and the column here goes. */
+[data-flisk-side=column] .cab{grid-template-columns:minmax(0,1fr)}[data-flisk-side=column] .cab aside{display:none}
 .cab main{padding:24px 28px 56px;min-width:0}.cab h1{margin:0 0 6px;font:450 34px/1.05 var(--head);letter-spacing:-.016em}.cab h2{font-size:20px;margin:30px 0 10px}
 .note{color:var(--dim);font-size:13px}.msg{padding:10px 14px;border-radius:12px;border:1px solid var(--green);margin:14px 0;background:var(--card)}.msg.err{border-color:var(--red);color:var(--red)}
 .btn{font:500 15px/1.2 var(--sans);padding:11px 16px;border:1px solid var(--ink);border-radius:9px;background:var(--ink);color:var(--paper);cursor:pointer}
@@ -110,6 +112,22 @@ function overviewSection({ hosts, keys, connections }) {
 <p class="note">No money moves through Flisk: you pay each provider directly on your own account.</p>`;
 }
 
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+
+// What the Flisk side menu shows: the four pages, and what is true of them now. A row without an answer has none to give.
+export function sideMenu({ sec, hosts, keys, connections }) {
+  const live = hosts.filter((h) => !h.removed).length;
+  const connected = Object.keys(connections).length;
+  const signals = {
+    overview: connected ? { signal: many(connected, 'provider') } : {},
+    hosts: live ? { signal: `${live} running`, tone: 'good' } : { signal: 'None yet' },
+    keys: keys.length ? { signal: String(keys.length) } : {},
+  };
+  return { rows: SECTIONS.map(([id, label, picture]) => ({ label, picture, href: `/console?section=${id}`, current: id === sec, ...signals[id] })) };
+}
+// A name in it cannot close the script tag.
+const inScript = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
+
 export function cabinetPage({ origin, login, section = 'overview', hosts = [], keys = [], connections = {}, defaultProvider = null, canConnect = false, notice, error, newKey, fresh }) {
   const sec = section === 'providers' ? 'hosts' : SECTIONS.some(([id]) => id === section) ? section : 'overview';
   const body = { overview: overviewSection, hosts: hostsSection, keys: keysSection, docs: () => docsSection(origin) }[sec]({ hosts, keys, connections, defaultProvider, canConnect, notice, error, newKey, fresh });
@@ -120,7 +138,7 @@ export function cabinetPage({ origin, login, section = 'overview', hosts = [], k
     noindex: true,
     extraCss: CSS,
     cta: ['/console?section=hosts', 'New host'],
-    body: `<script>window.fliskMenu={folded:true}</script><div class="cab"><aside>${nav}<form method="post" action="/auth/signout"><span class="who">@${esc(login)}</span><a class="btn o" href="/auth/start?switch=1&amp;next=/console">Switch account</a><button class="btn o" type="submit">Sign out</button></form></aside><main>${body}</main></div>`,
+    body: `<script>window.fliskMenu=${inScript(sideMenu({ sec, hosts, keys, connections }))}</script><div class="cab"><aside>${nav}<form method="post" action="/auth/signout"><span class="who">@${esc(login)}</span><a class="btn o" href="/auth/start?switch=1&amp;next=/console">Switch account</a><button class="btn o" type="submit">Sign out</button></form></aside><main>${body}</main></div>`,
   });
 }
 
