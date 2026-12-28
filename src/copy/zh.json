@@ -1,7 +1,7 @@
 {
  "lang": "zh-Hans",
  "path": "/zh/",
- "title": "Host：免费运行你的 AI 智能体",
+ "title": "Flisk Host：免费运行你的 AI 智能体",
  "description": "你的 AI 智能体需要一台一直开机的电脑。这里列出免费的选择及各自的限制：Hugging Face Spaces、Oracle Always Free、Render、Koyeb、Fly 和 Cloudflare。",
  "nav": [
   "评分",
