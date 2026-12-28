@@ -1,3 +1,4 @@
+import { cabinetPage } from '../src/console.js';
 import { describe, expect, test } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { handle } from '../src/index.js';
@@ -227,4 +228,11 @@ test('the title names Flisk, and a click on a host counts as open_host', async (
     expect(html).toMatch(/<title>[^<]*Flisk/);
     expect(html).toContain('rel="noopener" data-flisk-event="open_host">');
   }
+});
+
+test('a new account starts on the first steps, not on an empty overview', () => {
+  const page = cabinetPage({ origin: 'https://host.flisk.si', login: 'ada' });
+  expect(page).toContain('Start your first host');
+  expect(page).toContain('name="provider" value="demo"');
+  expect(cabinetPage({ origin: 'https://host.flisk.si', login: 'ada', keys: [{ id: 'a', name: 'n', hint: 'h' }] })).not.toContain('Start your first host');
 });
