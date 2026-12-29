@@ -102,7 +102,7 @@ export const openapi = (origin) => ({
     },
   },
   components: {
-    securitySchemes: { key: { type: 'http', scheme: 'bearer', description: `A key that starts with host_. Make one at ${origin}/console?section=keys and keep it on your server.` } },
+    securitySchemes: { key: { type: 'http', scheme: 'bearer', description: `A key that starts with host_. Make one at ${origin}/keys and keep it on your server.` } },
     schemas: {
       Host: object(HOST),
       HostWithCredential: object({ ...HOST, credential: maybe('string', `${credential} null when Host cannot read it any more.`) }),

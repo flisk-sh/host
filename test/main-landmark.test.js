@@ -5,7 +5,7 @@ import { handle } from '../src/index.js';
 const get = async (path) => (await handle(new Request(`https://host.flisk.si${path}`), { SESSION_SECRET: 's3cret' })).text();
 const mains = (html) => html.match(/<main[\s>]/g) || [];
 
-describe.each(['/', '/zh/', '/docs', '/rating'])('main landmark of %s', (path) => {
+describe.each(['/', '/zh/', '/developers', '/rating'])('main landmark of %s', (path) => {
   test('has exactly one <main> that holds the <h1>', async () => {
     const html = await get(path);
     expect(mains(html)).toHaveLength(1);

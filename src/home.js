@@ -70,7 +70,7 @@ export function hostsPage(origin = 'https://host.flisk.si', lang = 'en') {
   const byId = Object.fromEntries(HOSTS.map((h) => [h.id, h]));
   const noCard = HOSTS.filter((h) => h.card === false && h.status !== 'paid');
   const connectors = Object.values(PROVIDERS).filter((p) => !p.demo);
-  const nav = [['/rating', c.nav[0]], [`${c.path}#setup`, c.nav[1]], ['/docs', c.nav[2]], ['https://inference.flisk.si', 'Inference'], [FLEETD_REPO, 'fleetd']];
+  const nav = [['/rating', c.nav[0]], [`${c.path}#setup`, c.nav[1]], ['/developers', c.nav[2]], ['https://inference.flisk.si', 'Inference'], [FLEETD_REPO, 'fleetd']];
   const icon = (size) => `<img src="${FAVICON_PATH}" alt="" width="${size}" height="${size}">`;
 
   // A group with one or two hosts shows them once; a longer one drifts, so the row is drawn twice for a loop with no seam.

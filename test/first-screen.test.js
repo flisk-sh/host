@@ -38,7 +38,7 @@ describe.each(['/', '/zh/'])('first screen of %s', (path) => {
 
 test('no page asks for the removed serif font variable', async () => {
   const pages = [
-    await get('/'), await get('/rating'), await get('/docs'),
+    await get('/'), await get('/rating'), await get('/developers'),
     cabinetPage({ origin: 'https://host.flisk.si', login: 'demo' }), messagePage('Title', 'Text'),
   ];
   for (const html of pages) expect(html).not.toContain('var(--serif)');
