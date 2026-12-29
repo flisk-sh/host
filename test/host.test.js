@@ -78,7 +78,7 @@ describe('host.flisk.si', () => {
     const { cabinetPage, messagePage } = await import('../src/console.js');
     const link = '<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=2">';
     const pages = [
-      await (await get('/')).text(), await (await get('/zh')).text(), await (await get('/rating')).text(), await (await get('/docs')).text(),
+      await (await get('/')).text(), await (await get('/zh')).text(), await (await get('/rating')).text(), await (await get('/developers')).text(),
       await (await get('/nope')).text(),
       messagePage('T', 'x'), cabinetPage({ origin: 'https://host.flisk.si', login: 'demo' }),
     ];
@@ -174,9 +174,9 @@ describe('machine-readable', () => {
 describe('public API docs', () => {
   test('the nav API link opens docs without sign-in', async () => {
     const home = await (await get('/')).text();
-    expect(home).toContain('href="/docs"');
+    expect(home).toContain('href="/developers"');
     expect(home).not.toContain('/console?section=docs');
-    const res = await get('/docs');
+    const res = await get('/developers');
     expect(res.status).toBe(200);
     const html = await res.text();
     expect(html).toContain('/v1/hosts');

@@ -10,7 +10,7 @@ const page = (path, cookie) => handle(new Request(`${ORIGIN}${path}`, { headers:
 const cookieFor = async (login) => (await fliskSession({ slug: 'host' }).cookie(env, { login, id: 7 })).split(';')[0];
 
 describe('header login for the org bar', () => {
-  test.each(['/', '/docs'])('signed out: %s has the empty hook, a Console button and its usual caching', async (path) => {
+  test.each(['/', '/developers'])('signed out: %s has the empty hook, a Console button and its usual caching', async (path) => {
     const res = await page(path);
     const html = await res.text();
     expect(html).toContain(HOOK);
@@ -18,7 +18,7 @@ describe('header login for the org bar', () => {
     expect(res.headers.get('cache-control')).toContain('public');
   });
 
-  test.each(['/', '/docs'])('signed in: %s carries the login, private and uncached', async (path) => {
+  test.each(['/', '/developers'])('signed in: %s carries the login, private and uncached', async (path) => {
     const res = await page(path, await cookieFor('octo-cat'));
     const html = await res.text();
     expect(html).toContain('<span data-flisk-login data-flisk-as="7" hidden>octo-cat</span>');

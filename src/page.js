@@ -94,7 +94,7 @@ export const topbar = ({ name, nav, cta, sw = [], current = '', lang = 'en', pat
   `<a class="cta" href="${esc(cta[0])}">${esc(cta[1])} <i aria-hidden="true">→</i></a></div></div>`;
 
 export const SWITCH = (on) => [['https://fleet.flisk.si', 'fleet', on === 'fleet'], ['https://fleet.flisk.si/podlytics', 'podlytics'], ['/', 'host', on === 'host']];
-export const SITE_NAV = [['/rating', 'Rating'], ['/#setup', 'Set up'], ['/docs', 'API'], ['https://inference.flisk.si', 'Inference'], ['https://github.com/flisk-sh/fleet/tree/main/fleetd', 'fleetd']];
+export const SITE_NAV = [['/rating', 'Rating'], ['/#setup', 'Set up'], ['/developers', 'API'], ['https://inference.flisk.si', 'Inference'], ['https://github.com/flisk-sh/fleet/tree/main/fleetd', 'fleetd']];
 // One stylesheet (https://flisk.si/assets/fonts/flisk-sans.css) declares Flisk Sans and JetBrains Mono; the files load from raw.githubusercontent.com.
 // ?v=2 is the copy that has the code font; a browser may still hold the ?v=1 copy without it.
 export const FLISK_SANS = '<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=2">';

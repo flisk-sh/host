@@ -142,7 +142,8 @@ async function route(request, env = {}, opts = {}) {
   // ---- public
   if (request.method === 'GET' && path === '/') return html(hostsPage(origin), 200, { 'cache-control': 'public, max-age=300' });
   if (request.method === 'GET' && (path === '/zh' || path === '/zh/')) return html(hostsPage(origin, 'zh'), 200, { 'cache-control': 'public, max-age=300' });
-  if (request.method === 'GET' && path === '/docs') return html(docsPage(origin), 200, { 'cache-control': 'public, max-age=300' });
+  if (request.method === 'GET' && path === '/docs') return redirect('/developers'); // the old address
+  if (request.method === 'GET' && path === '/developers') return html(docsPage(origin), 200, { 'cache-control': 'public, max-age=300' });
   if (request.method === 'GET' && (path === '/rating' || path === '/rating/')) return html(ratingPage(ranked(), RATED), 200, { 'cache-control': 'public, max-age=300' });
   if (request.method === 'GET' && path === '/v1/sandbox-rating') return Response.json({ rated: RATED, sandboxes: ranked() }, { headers: { 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=300' } });
   if (request.method === 'GET' && path === '/openapi.json') return Response.json(openapi(origin), { headers: { 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=300' } });
@@ -153,7 +154,7 @@ async function route(request, env = {}, opts = {}) {
   if (request.method === 'GET' && path === '/.well-known/security.txt') return new Response(securityTxt(), { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=86400' } });
   if (request.method === 'GET' && path === '/robots.txt') return new Response(`${CONTENT_SIGNALS}Sitemap: ${origin}/sitemap.xml\n`, { headers: { 'content-type': 'text/plain; charset=utf-8' } });
   const ALT = `<xhtml:link rel="alternate" hreflang="en" href="${origin}/"/><xhtml:link rel="alternate" hreflang="zh" href="${origin}/zh/"/><xhtml:link rel="alternate" hreflang="x-default" href="${origin}/"/>`;
-  if (request.method === 'GET' && path === '/sitemap.xml') return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"><url><loc>${origin}/</loc>${ALT}</url><url><loc>${origin}/zh/</loc>${ALT}</url><url><loc>${origin}/docs</loc></url><url><loc>${origin}/rating</loc></url></urlset>\n`, { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
+  if (request.method === 'GET' && path === '/sitemap.xml') return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"><url><loc>${origin}/</loc>${ALT}</url><url><loc>${origin}/zh/</loc>${ALT}</url><url><loc>${origin}/developers</loc></url><url><loc>${origin}/rating</loc></url></urlset>\n`, { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
   if (request.method === 'GET' && path === '/llms.txt') return new Response(LLMS(origin), { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
 
   // ---- sign-in
@@ -179,6 +180,9 @@ async function route(request, env = {}, opts = {}) {
     if (!auth.fromOurPages(request, site)) return html(messagePage('Not allowed', 'This form only works from host itself.'), 403);
     return redirect('/', { 'set-cookie': auth.signOut(site) });
   }
+
+  // One address for API keys on every Flisk site (flisk-sh/.github docs/GLOSSARY.md).
+  if (request.method === 'GET' && (path === '/keys' || path === '/console/keys')) return redirect('/console?section=keys');
 
   // ---- cabinet
   if (path === '/console' || path.startsWith('/console/')) {
@@ -244,7 +248,7 @@ async function route(request, env = {}, opts = {}) {
   // ---- API (Bearer host key)
   if (path.startsWith('/v1/')) {
     const login = await loginForKey(env, bearer(request));
-    if (!login) return json(401, { error: `missing, revoked or unknown host key. Create one at ${origin}/console?section=keys and send it as "Authorization: Bearer host_..."` });
+    if (!login) return json(401, { error: `missing, revoked or unknown host key. Create one at ${origin}/keys and send it as "Authorization: Bearer host_..."` });
     if (await overMinuteLimit(login, { cache: env.LIMIT_CACHE })) return json(429, { error: 'too many requests for this account: at most 120 a minute' }, { 'retry-after': String(Math.ceil((60_000 - (Date.now() % 60_000)) / 1000)) });
     if (path === '/v1/providers' && request.method === 'GET') {
       const conn = await listConnections(env, login);

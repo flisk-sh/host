@@ -39,7 +39,7 @@ test('/openapi.json is served as JSON and linked for people and models', async (
   const res = await handle(new Request(`${O}/openapi.json`));
   expect(res.headers.get('content-type')).toContain('application/json');
   expect(await res.json()).toEqual(JSON.parse(JSON.stringify(doc)));
-  for (const page of ['/llms.txt', '/docs']) expect(await (await handle(new Request(O + page))).text()).toContain('/openapi.json');
+  for (const page of ['/llms.txt', '/developers']) expect(await (await handle(new Request(O + page))).text()).toContain('/openapi.json');
 });
 
 test('it names every /v1 address in index.js, and no other', () => {
