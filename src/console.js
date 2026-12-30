@@ -90,7 +90,7 @@ function connectSection({ connections, canConnect }) {
 function keysSection({ keys, newKey, error }) {
   return `<h1>API keys</h1><p class="note">A host key lets your agent or script start and stop hosts through the API. Up to 10.</p>${error ? `<div class="msg err">${esc(error)}</div>` : ''}
 ${newKey ? `<div class="msg"><b>Copy it now, it is shown once.</b><code class="cred">${esc(newKey)}</code></div>` : ''}
-<form method="post" action="/console/keys" style="display:flex;gap:10px;flex-wrap:wrap"><input type="text" name="name" placeholder="Name, e.g. laptop" maxlength="40"><button class="btn g" type="submit">Create key</button></form>
+<form method="post" action="/console/keys" style="display:flex;gap:10px;flex-wrap:wrap"><input type="text" name="name" placeholder="Name, e.g. laptop" maxlength="40" autofocus><button class="btn g" type="submit">Create key</button></form>
 <h2>Your keys</h2>${keys.length ? `<table><thead><tr><th>Name</th><th>Key</th><th>Created</th><th></th></tr></thead><tbody>${keys.map((k) => `<tr><td>${esc(k.name)}</td><td><code>${esc(k.hint)}</code></td><td>${esc(when(k.created))}</td><td><form method="post" action="/console/keys/${esc(k.id)}/revoke"><button class="btn o" type="submit">Revoke</button></form></td></tr>`).join('')}</tbody></table>` : '<p class="note">No keys yet.</p>'}`;
 }
 
