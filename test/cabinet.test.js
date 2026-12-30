@@ -27,14 +27,14 @@ describe('cabinet', () => {
   test('signed in: pages render, key shown once, API works with it', async () => {
     const env = mkEnv();
     const c = await signIn(env);
-    for (const s of ['overview', 'hosts', 'providers', 'keys', 'docs']) {
-      const r = await get(env, c, `/console?section=${s}`);
+    for (const s of ['overview', 'hosts', 'keys']) {
+      const r = await get(env, c, `/${s}`);
       expect(r.status).toBe(200);
     }
     const made = await (await post(env, c, '/console/keys', { name: 'laptop' })).text();
     const key = /host_[A-Za-z0-9_-]+/.exec(made)?.[0];
     expect(key).toBeTruthy();
-    expect(await (await get(env, c, '/console?section=keys')).text()).not.toContain(key);
+    expect(await (await get(env, c, '/keys')).text()).not.toContain(key);
     const api = await handle(new Request(`${O}/v1/providers`, { headers: { authorization: `Bearer ${key}` } }), env);
     expect(api.status).toBe(200);
     expect((await handle(new Request(`${O}/v1/hosts`), env)).status).toBe(401);
@@ -61,7 +61,7 @@ describe('cabinet', () => {
     const c = await signIn(env);
     const r = await get(env, c, '/console/hosts/host_demo_demo1ae4e1/stop');
     expect(r.status).toBe(303);
-    expect(r.headers.get('location')).toBe('/console?section=hosts');
+    expect(r.headers.get('location')).toBe('/hosts');
   });
 
   test('provider key is vaulted, never shown, and used by the adapter', async () => {
@@ -70,7 +70,7 @@ describe('cabinet', () => {
     const secret = 'rnd_supersecretkey123456';
     const done = await (await post(env, c, '/console/providers/render/connect', { key: secret })).text();
     expect(done).not.toContain(secret);
-    expect(await (await get(env, c, '/console?section=providers')).text()).not.toContain(secret);
+    expect(await (await get(env, c, '/providers')).text()).not.toContain(secret);
     const stored = JSON.stringify(env.DB.raw.query('select * from host_provider_keys').all());
     expect(stored.length).toBeGreaterThan(10);
     expect(stored).not.toContain(secret);
@@ -99,7 +99,7 @@ describe('cabinet reloads', () => {
     for (const s of ['hosts', 'keys', 'providers']) {
       const r = await get(env, c, `/console/${s}`);
       expect(r.status).toBe(303);
-      expect(r.headers.get('location')).toBe(`/console?section=${s === 'providers' ? 'hosts' : s}`);
+      expect(r.headers.get('location')).toBe(`/${s === 'providers' ? 'hosts' : s}`);
     }
     const out = await (await post(env, c, '/console/keys', { name: '<script>alert(1)</script>' })).text();
     expect(out).not.toContain('<script>alert(1)</script>');
@@ -191,7 +191,7 @@ describe('cabinet reloads', () => {
   test('provider picker: lists providers with their catch, saves a default, start uses it', async () => {
     const env = mkEnv();
     const c = await signIn(env);
-    let h = await (await get(env, c, '/console?section=hosts')).text();
+    let h = await (await get(env, c, '/hosts')).text();
     expect(h).toContain('not chosen yet');
     // one list: an unconnected provider is not a radio choice; it is under Connect a provider
     expect(h).not.toMatch(/name="provider" value="render"/);
@@ -203,7 +203,7 @@ describe('cabinet reloads', () => {
     expect(await (await post(env, c, '/console/default', { provider: 'render' })).text()).toContain('Connect that provider first');
     // demo can; the choice is remembered and shown
     expect(await (await post(env, c, '/console/default', { provider: 'demo' })).text()).toContain('is now your default');
-    h = await (await get(env, c, '/console?section=hosts')).text();
+    h = await (await get(env, c, '/hosts')).text();
     expect(h).toMatch(/Your pods run on: <b id="host-now">Demo/);
     expect(h).toMatch(/value="demo" checked/);
     // "make this my default" on Start
@@ -211,16 +211,16 @@ describe('cabinet reloads', () => {
     const c2 = await signIn(env2);
     const started = await post(env2, c2, '/console/hosts', { provider: 'demo', remember: '1' });
     expect(await started.text()).toContain('Host started');
-    expect(await (await get(env2, c2, '/console?section=hosts')).text()).toContain('id="host-now">Demo');
+    expect(await (await get(env2, c2, '/hosts')).text()).toContain('id="host-now">Demo');
 
     // disconnecting the default provider clears it from host_prefs and "Your pods run on" (#125)
     const env3 = mkEnv();
     const c3 = await signIn(env3);
     await post(env3, c3, '/console/providers/render/connect', { key: 'rnd_1234567890' });
     await post(env3, c3, '/console/default', { provider: 'render' });
-    expect(await (await get(env3, c3, '/console?section=hosts')).text()).toContain('id="host-now">Render');
+    expect(await (await get(env3, c3, '/hosts')).text()).toContain('id="host-now">Render');
     await post(env3, c3, '/console/providers/render/disconnect', {});
-    const afterDisconnect = await (await get(env3, c3, '/console?section=hosts')).text();
+    const afterDisconnect = await (await get(env3, c3, '/hosts')).text();
     expect(afterDisconnect).toContain('id="host-now">not chosen yet');
     expect(afterDisconnect).not.toContain('id="host-now">Render');
 

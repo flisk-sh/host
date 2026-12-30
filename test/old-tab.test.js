@@ -10,11 +10,11 @@ const auth = fliskSession({ slug: 'host', days: 7 });
 const env = () => ({ DB: fakeD1(readFileSync(new URL('../schema.sql', import.meta.url), 'utf8')), SESSION_SECRET: 's'.repeat(32), PROVIDER_KEYS_SECRET: 'p'.repeat(40), PUBLIC_ORIGIN: O });
 const cookieOf = async (e, login, id) => (await auth.cookie(e, { login, id })).split(';')[0];
 const post = (e, cookie, path, fields = { name: 'x' }) => handle(new Request(O + path, { method: 'POST', headers: { cookie, origin: O }, body: new URLSearchParams(fields) }), e);
-const page = async (e, cookie, section) => (await handle(new Request(`${O}/console?section=${section}`, { headers: { cookie } }), e)).text();
+const page = async (e, cookie, section) => (await handle(new Request(`${O}/${section}`, { headers: { cookie } }), e)).text();
 
 test('every form of the cabinet names its account, and Switch account opens the account picker', async () => {
   const e = env(), cookie = await cookieOf(e, 'ada', 1);
-  for (const section of ['overview', 'hosts', 'keys', 'docs']) {
+  for (const section of ['overview', 'hosts', 'keys']) {
     const html = await page(e, cookie, section);
     const forms = html.match(/<form\b[^>]*method="post"[^>]*>/g);
     expect(forms.length).toBeGreaterThan(0);

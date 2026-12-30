@@ -109,7 +109,7 @@ GET    ${esc(origin)}/v1/providers</pre>
 function startSection() {
   const step = (n, title, inner) => `<div class="pc"><h3>${n}. ${title}</h3>${inner}</div>`;
   return `<h1>Start your first host</h1><p class="note">A host is a small server that runs your agent’s pods. Try the pretend one first: no account, no card.</p>
-<div class="cards" style="grid-template-columns:1fr;max-width:640px">${step(1, 'Try it now', '<p class="note">See what you get from a started host, in one press.</p><form method="post" action="/console/hosts" class="row"><input type="hidden" name="provider" value="demo"><button class="btn g" type="submit">Start the demo host</button></form>')}${step(2, 'Use a real one', '<p class="note">Connect your own account at a hosting provider. Each card says its catch first.</p><div class="row"><a class="btn o" href="/console?section=hosts#connect">Connect a provider</a></div>')}${step(3, 'Give your agent the key', '<p class="note">With a key it starts and stops hosts by itself.</p><form method="post" action="/console/keys" class="row"><input type="hidden" name="name" value="agent"><button class="btn o" type="submit">Make a key for my agent</button></form>')}</div>`;
+<div class="cards" style="grid-template-columns:1fr;max-width:640px">${step(1, 'Try it now', '<p class="note">See what you get from a started host, in one press.</p><form method="post" action="/console/hosts" class="row"><input type="hidden" name="provider" value="demo"><button class="btn g" type="submit">Start the demo host</button></form>')}${step(2, 'Use a real one', '<p class="note">Connect your own account at a hosting provider. Each card says its catch first.</p><div class="row"><a class="btn o" href="/hosts#connect">Connect a provider</a></div>')}${step(3, 'Give your agent the key', '<p class="note">With a key it starts and stops hosts by itself.</p><form method="post" action="/console/keys" class="row"><input type="hidden" name="name" value="agent"><button class="btn o" type="submit">Make a key for my agent</button></form>')}</div>`;
 }
 
 const isNewcomer = ({ hosts, keys, connections }) => !hosts.length && !keys.length && !Object.keys(connections).length;
@@ -118,7 +118,7 @@ function overviewSection({ hosts, keys, connections }) {
   if (isNewcomer({ hosts, keys, connections })) return startSection();
   const live = hosts.filter((h) => !h.removed).length;
   return `<h1>Overview</h1><div class="stats"><div><b>${live}</b>hosts running</div><div><b>${Object.keys(connections).length}</b>providers connected</div><div><b>${keys.length}</b>API keys</div></div>
-<h2>How it works</h2><ol><li>Connect a hosting provider on <a href="/console?section=hosts#connect">Hosts</a> with your own key. Every free host we found needs a card or has a catch, so read each card first.</li><li>Start a host on <a href="/console?section=hosts">Hosts</a>, or with one API call.</li><li>Paste the <code>token@address</code> into fleet's <b>Fleet pod</b> provider. Fleet then starts pods there, for free, for trusted code.</li></ol>
+<h2>How it works</h2><ol><li>Connect a hosting provider on <a href="/hosts#connect">Hosts</a> with your own key. Every free host we found needs a card or has a catch, so read each card first.</li><li>Start a host on <a href="/hosts">Hosts</a>, or with one API call.</li><li>Paste the <code>token@address</code> into fleet's <b>Fleet pod</b> provider. Fleet then starts pods there, for free, for trusted code.</li></ol>
 <p class="note">No money moves through Flisk: you pay each provider directly on your own account.</p>`;
 }
 
@@ -133,7 +133,7 @@ export function sideMenu({ sec, hosts, keys, connections }) {
     hosts: live ? { signal: `${live} running`, tone: 'good' } : { signal: 'None yet' },
     keys: keys.length ? { signal: String(keys.length) } : {},
   };
-  return { rows: SECTIONS.map(([id, label, picture]) => ({ label, picture, href: `/console?section=${id}`, current: id === sec, ...signals[id] })) };
+  return { rows: SECTIONS.map(([id, label, picture]) => ({ label, picture, href: `/${id === 'docs' ? 'developers' : id}`, current: id === sec, ...signals[id] })) };
 }
 // A name in it cannot close the script tag.
 const inScript = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
@@ -141,17 +141,17 @@ const inScript = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
 export function cabinetPage({ origin, login, section = 'overview', hosts = [], keys = [], connections = {}, defaultProvider = null, canConnect = false, notice, error, newKey, fresh }) {
   const sec = section === 'providers' ? 'hosts' : SECTIONS.some(([id]) => id === section) ? section : 'overview';
   const body = { overview: overviewSection, hosts: hostsSection, keys: keysSection, docs: () => docsSection(origin) }[sec]({ hosts, keys, connections, defaultProvider, canConnect, notice, error, newKey, fresh });
-  const nav = SECTIONS.map(([id, label]) => `<a href="/console?section=${id}"${id === sec ? ' class="on" aria-current="page"' : ''}>${label}</a>`).join('');
+  const nav = SECTIONS.map(([id, label]) => `<a href="/${id === 'docs' ? 'developers' : id}"${id === sec ? ' class="on" aria-current="page"' : ''}>${label}</a>`).join('');
   return shell({
-    path: `/console?section=${sec}`,
+    path: `/${sec}`,
     title: `${SECTIONS.find(([id]) => id === sec)[1]} · host`,
     noindex: true,
     extraCss: CSS,
-    cta: ['/console?section=hosts', 'New host'],
+    cta: ['/hosts', 'New host'],
     body: `<script>window.fliskMenu=${inScript(sideMenu({ sec, hosts, keys, connections }))}</script><div class="cab"><aside>${nav}<form method="post" action="/auth/signout"><span class="who">@${esc(login)}</span><a class="btn o" href="/auth/start?switch=1&amp;next=/console">Switch account</a><button class="btn o" type="submit">Sign out</button></form></aside><main>${body}</main></div>`,
   });
 }
 
 // The same docs at /docs for signed-out visitors: the nav's API link must not send them to GitHub sign-in.
-export const docsPage = (origin) => shell({ path: '/developers', canonical: `${origin}/developers`, title: 'Host API docs', description: 'Start, list and stop pod hosts with one API call.', body: `<main class="pad">${docsSection(origin)}<p class="note">Make a key on <a href="/console?section=keys">API keys</a> (GitHub sign-in).</p></main>` });
+export const docsPage = (origin) => shell({ path: '/developers', canonical: `${origin}/developers`, title: 'Host API docs', description: 'Start, list and stop pod hosts with one API call.', body: `<main class="pad">${docsSection(origin)}<p class="note">Make a key on <a href="/keys">API keys</a> (GitHub sign-in).</p></main>` });
 export const messagePage = (title, text) => shell({ title, noindex: true, body: `<main class="pad"><h1 style="font:450 34px var(--head);letter-spacing:-.016em;margin:40px 0 10px">${esc(title)}</h1><p>${esc(text)}</p><p><a href="/">Back to host</a></p></main>` });

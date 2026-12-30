@@ -88,7 +88,7 @@ describe('host.flisk.si', () => {
   });
   test('the page runs only the shared Flisk scripts, its own /assets/home.js and the inline language pill', async () => {
     const html = await (await get('/')).text();
-    expect([...html.matchAll(/<script[^>]*>/g)].map((m) => m[0])).toEqual(['<script defer data-domain="host.flisk.si" src="https://flisk.sh/a.js">', '<script src="https://flisk.si/assets/bar.js" data-product="Host" data-icon="host" data-accent="#2b54e0" data-free-key data-key-url="/console?section=keys" data-text="Free places to run your own agent pods." defer>', '<script src="https://flisk.si/assets/footer.js" defer>', '<script src="/assets/home.js" defer>', '<script>', '<script type="application/json" id="places">']);
+    expect([...html.matchAll(/<script[^>]*>/g)].map((m) => m[0])).toEqual(['<script defer data-domain="host.flisk.si" src="https://flisk.sh/a.js">', '<script src="https://flisk.si/assets/bar.js" data-product="Host" data-icon="host" data-accent="#2b54e0" data-free-key data-key-url="/keys" data-text="Free places to run your own agent pods." defer>', '<script src="https://flisk.si/assets/footer.js" defer>', '<script src="/assets/home.js" defer>', '<script>', '<script type="application/json" id="places">']);
   });
 });
 
@@ -111,7 +111,7 @@ describe('standard header', () => {
 describe('free key button', () => {
   test('hero has the standard primary button, proof line and short copy', async () => {
     const html = await (await get('/')).text();
-    expect(html).toContain('href="/auth/start?next=%2Fconsole%3Fsection%3Dkeys&utm_source=host&utm_medium=cta&utm_campaign=free-key">Get a free API key</a>');
+    expect(html).toContain('href="/auth/start?next=%2Fkeys&utm_source=host&utm_medium=cta&utm_campaign=free-key">Get a free API key</a>');
     expect(html).toContain('No card. Sign in with GitHub.');
     const h1 = /<h1>(.*?)<\/h1>/.exec(html)[1];
     const lede = /<p class="lede">(.*?)<\/p>/.exec(html)[1];
@@ -175,7 +175,8 @@ describe('public API docs', () => {
   test('the nav API link opens docs without sign-in', async () => {
     const home = await (await get('/')).text();
     expect(home).toContain('href="/developers"');
-    expect(home).not.toContain('/console?section=docs');
+    expect(home).not.toContain('href="/docs"');
+    expect(home).not.toContain('section=docs');
     const res = await get('/developers');
     expect(res.status).toBe(200);
     const html = await res.text();

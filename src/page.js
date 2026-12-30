@@ -60,7 +60,7 @@ ol{padding-left:20px;max-width:820px}li{margin:6px 0}code{font-family:var(--mono
 `;
 
 // Primary button: GitHub sign-in, then straight to the keys page. /auth/start ignores the utm params.
-export const FREE_KEY_HREF = '/auth/start?next=%2Fconsole%3Fsection%3Dkeys&utm_source=host&utm_medium=cta&utm_campaign=free-key';
+export const FREE_KEY_HREF = '/auth/start?next=%2Fkeys&utm_source=host&utm_medium=cta&utm_campaign=free-key';
 
 // The standard Flisk second-level header (same as fleet's topbar in flisk-sh/fleet src/page.js): keep the two in step.
 // The languages this site serves, English first. Only the home page has a Chinese version; any other
@@ -116,7 +116,7 @@ const headMetadata = ({ title, description = '', canonical = '', noindex = false
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${HOST_IMAGE}">` : '');
 // Our own page counter, the Flisk header and the Flisk footer: every page of this site loads the shared ones and has none of its own.
-export const FLISK_SCRIPTS = '<script defer data-domain="host.flisk.si" src="https://flisk.sh/a.js"></script><script src="https://flisk.si/assets/bar.js" data-product="Host" data-icon="host" data-accent="#2b54e0" data-free-key data-key-url="/console?section=keys" data-text="Free places to run your own agent pods." defer></script><script src="https://flisk.si/assets/footer.js" defer></script>';
+export const FLISK_SCRIPTS = '<script defer data-domain="host.flisk.si" src="https://flisk.sh/a.js"></script><script src="https://flisk.si/assets/bar.js" data-product="Host" data-icon="host" data-accent="#2b54e0" data-free-key data-key-url="/keys" data-text="Free places to run your own agent pods." defer></script><script src="https://flisk.si/assets/footer.js" defer></script>';
 // Every page of this site: the head, the shared Flisk scripts, the header, then `body`. `head` is what one page adds to its <head>.
 export const htmlPage = ({ lang = 'en', meta, css = '', head = '', header, body }) => `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 ${headMetadata(meta)}

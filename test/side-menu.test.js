@@ -12,5 +12,5 @@ test('the menu says how many hosts run, and nothing it does not know', () => {
 test('its own column goes only while the side menu stands beside the page', () => {
   const page = cabinetPage({ origin: 'https://host.flisk.si', login: 'sample-user' });
   expect(page).toContain('[data-flisk-side=column] .cab aside{display:none}');
-  expect(page).toContain('<aside><a href="/console?section=overview"');
+  expect(page).toContain('<aside><a href="/overview"');
 });

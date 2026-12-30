@@ -32,7 +32,7 @@ export const openapi = (origin) => ({
     title: 'Host',
     version: '1',
     summary: 'Start, list and stop pod hosts on your own hosting provider.',
-    description: `A pod host runs your agent pods. Host starts it with your own key of a hosting provider, which you connect at ${origin}/console?section=hosts. No money moves through Flisk. Pods on these hosts are not sandboxes: run only code that you trust.`,
+    description: `A pod host runs your agent pods. Host starts it with your own key of a hosting provider, which you connect at ${origin}/hosts. No money moves through Flisk. Pods on these hosts are not sandboxes: run only code that you trust.`,
     license: { name: 'MIT', identifier: 'MIT' },
   },
   servers: [{ url: origin }],
