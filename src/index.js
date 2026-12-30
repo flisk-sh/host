@@ -81,7 +81,24 @@ const NOT_FOUND_HTML = '<!doctype html>\n<meta charset="utf-8">\n<title>Page not
 const notFound = () => html(NOT_FOUND_HTML, 404, { 'cache-control': 'public, max-age=300' });
 const json = (status, body, extra = {}) => Response.json(body, { status, headers: { 'cache-control': 'no-store', ...extra } });
 const redirect = (to, extra = {}) => new Response(null, { status: 303, headers: { location: to, ...extra } });
-const safeNext = (n) => (/^\/console(\?[\w=&%.-]*)?$/.test(n || '') ? n : '/console');
+// The console's pages: each has its own path (flisk-sh/.github ADR-0024). /console shows the overview.
+const PAGES = ['overview', 'hosts', 'keys'];
+const safeNext = (n) => (new RegExp(`^/(console|${PAGES.join('|')})(\\?[\\w=&%.-]*)?$`).test(n || '') ? n : '/console');
+// "providers" is the older name of the Hosts page, and the console's Docs row is the public /developers.
+const pageNamed = (name) => (name === 'providers' ? 'hosts' : name === 'docs' ? 'developers' : PAGES.includes(name) ? name : 'console');
+
+/** The path of an address these pages had before, `/console?section=x` or `/console/x`; null when it is not one. */
+function oldPage(url) {
+  const under = /^\/console\/(overview|hosts|providers|keys|docs)$/.exec(url.pathname)?.[1];
+  if (url.pathname === '/providers') return `/hosts${url.search}`;
+  // Same for the result page of Stop, which sits at /console/hosts/<id>/stop.
+  if (/^\/console\/hosts\/[^/]+\/stop$/.test(url.pathname)) return '/hosts';
+  const asked = under ?? (url.pathname === '/console' ? url.searchParams.get('section') : null);
+  if (asked === null) return null;
+  const query = new URLSearchParams(url.searchParams);
+  query.delete('section');
+  return `/${pageNamed(asked)}${query.size ? `?${query}` : ''}`;
+}
 
 // Start a pod host on `provider` with the user's own provider key. Returns { host } or { status, error }.
 export async function startHost(env, login, provider, { fetchImpl = fetch, providers = PROVIDERS } = {}) {
@@ -173,7 +190,7 @@ async function route(request, env = {}, opts = {}) {
     if (!(await recordSignIn(env, user))) return html(messagePage(...OTHER_ACCOUNT), 403, { 'set-cookie': auth.clearState(site) });
     // A new account has no key to manage yet, so it starts on the first steps, not on the key list.
     const to = safeNext(next);
-    const first = to === '/console?section=keys' && !(await listKeys(env, user.login)).length && !(await listHosts(env, user.login)).length;
+    const first = to === '/keys' && !(await listKeys(env, user.login)).length && !(await listHosts(env, user.login)).length;
     return auth.finish(site, user, first ? '/console' : to);
   }
   if (request.method === 'POST' && path === '/auth/signout') {
@@ -181,11 +198,12 @@ async function route(request, env = {}, opts = {}) {
     return redirect('/', { 'set-cookie': auth.signOut(site) });
   }
 
-  // One address for API keys on every Flisk site (flisk-sh/.github docs/GLOSSARY.md).
-  if (request.method === 'GET' && (path === '/keys' || path === '/console/keys')) return redirect('/console?section=keys');
+  const moved = request.method === 'GET' && oldPage(url);
+  if (moved) return redirect(moved);
 
   // ---- cabinet
-  if (path === '/console' || path.startsWith('/console/')) {
+  const pageName = request.method === 'GET' ? path.slice(1) : '';
+  if (path === '/console' || path.startsWith('/console/') || PAGES.includes(pageName)) {
     if (!env.DB) return html(messagePage('Sign-in is not set up', 'This copy of host has no key store yet.'), 503);
     const session = await auth.read(request, site);
     if (!session) return request.method === 'GET' ? redirect(`/auth/start?next=${encodeURIComponent(path + url.search)}`) : html(messagePage('Signed out', 'Sign in again.'), 401);
@@ -195,12 +213,8 @@ async function route(request, env = {}, opts = {}) {
     const canConnect = vaultReady(env);
     const page = async (section, extra = {}) =>
       html(cabinetPage({ origin, login, section, canConnect, hosts: await listHosts(env, login), defaultProvider: await getDefaultProvider(env, login), keys: await listKeys(env, login), connections: await listConnections(env, login), ...extra }), 200, { 'cache-control': 'no-store' });
-    if (request.method === 'GET' && path === '/console') return page(url.searchParams.get('section') === 'providers' ? 'hosts' : url.searchParams.get('section') || 'overview');
-    // A result page (after Start, Connect, Create key) sits at /console/<section>; a reload must not 404.
-    const where = request.method === 'GET' && /^\/console\/(overview|hosts|providers|keys|docs)$/.exec(path);
-    if (where) return redirect(`/console?section=${where[1] === 'providers' ? 'hosts' : where[1]}`);
-    // Same for the result page of Stop, which sits at /console/hosts/<id>/stop.
-    if (request.method === 'GET' && /^\/console\/hosts\/[^/]+\/stop$/.test(path)) return redirect('/console?section=hosts');
+    if (request.method === 'GET' && path === '/console') return page('overview');
+    if (PAGES.includes(pageName)) return page(pageName);
     if (request.method === 'POST') {
       if (!auth.fromOurPages(request, site)) return html(messagePage('Not allowed', 'This form only works from host itself.'), 403);
       const form = await request.formData().catch(() => null);
@@ -288,7 +302,7 @@ const OLD_TAB = 'You switched to another account in another tab. Nothing was cha
 const namedForms = async (res, id) => ((res.headers.get('content-type') || '').startsWith('text/html') ? new Response(forAccount(await res.text(), id), res) : res);
 export async function handle(request, env = {}, opts = {}) {
   const url = new URL(request.url);
-  const own = /^\/(console|auth\/signout)(\/|$)/.test(url.pathname) ? await auth.read(request, { ...env, PUBLIC_ORIGIN: env.PUBLIC_ORIGIN || url.origin }) : null;
+  const own = new RegExp(`^/(console|auth/signout|${PAGES.join('|')})(/|$)`).test(url.pathname) ? await auth.read(request, { ...env, PUBLIC_ORIGIN: env.PUBLIC_ORIGIN || url.origin }) : null;
   if (request.method === 'POST' && isOldTab(url, own)) {
     return html(messagePage('You switched account', `${OLD_TAB} You are signed in as ${own.login}.`), 409);
   }
